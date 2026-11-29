@@ -4,10 +4,10 @@
 window.FIREBASE_CONFIG = null;
 /* 範例：
 window.FIREBASE_CONFIG = {
-  apiKey: "AIza...",
-  authDomain: "你的專案.firebaseapp.com",
-  projectId: "你的專案",
-  appId: "1:123456789:web:abcdef"
+  apiKey: "AIzaSyDtXBNV33wYANtiiNFux6Q-kDlnRAG7icY",
+  authDomain: "nccumusicfestival-362f2.firebaseapp.com",
+  projectId: "nccumusicfestival-362f2",
+  appId: "1:169784730945:web:6d1a34d6b44ab66b6e6dc0"
 };
 */
 
