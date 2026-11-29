@@ -1,0 +1,52 @@
+rules_version = '2';
+// 雨山麻吉小檔案 — Firestore 安全規則（範本，請依實際專案調整後部署）
+// 原則：
+//  - 任何人可讀。
+//  - 每支手機（Firebase「匿名登入」身分）只能新增／修改「文件 ID 等於自己 UID」的那一份檔案 → 一人一份、可自行修改。
+//  - 刪除不當內容：只有管理員帳號（Email/密碼登入，UID 填在下面）可刪卡片；音檔本人也可刪自己的。
+// ⚠ 不要用「前端寫死密碼」當管理員驗證；管理頁 admin.html 用 Firebase Auth 登入。
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin(){ return request.auth != null && request.auth.uid in ['請換成管理員的 UID']; }
+    function isOwner(id){ return request.auth != null && request.auth.uid == id; }
+    // 欄位字元上限＝前端上限的約 2 倍（英數字較窄）加一點餘裕；前端 wlen() 才是排版用的實際限制。
+    function okStr(v, n){ return v is string && v.size() <= n; }
+    function validCard(d){
+      return d.keys().hasOnly(
+          ['nick','age','ig','bio','food','color','subject','animal','band','movie',
+           'kid','now','grown','say','sound','song','songUrl','portrait','voiceId','createdAt'])
+        && okStr(d.get('nick',''),24)
+        && okStr(d.get('age',''),12)
+        && okStr(d.get('ig',''),46)
+        && okStr(d.get('bio',''),11)
+        && okStr(d.get('food',''),14)
+        && okStr(d.get('color',''),14)
+        && okStr(d.get('subject',''),14)
+        && okStr(d.get('animal',''),14)
+        && okStr(d.get('band',''),14)
+        && okStr(d.get('movie',''),14)
+        && okStr(d.get('kid',''),44)
+        && okStr(d.get('now',''),44)
+        && okStr(d.get('grown',''),44)
+        && okStr(d.get('say',''),44)
+        && okStr(d.get('sound',''),28)
+        && okStr(d.get('song',''),24)
+        && okStr(d.get('songUrl',''),300)
+        && okStr(d.get('portrait',''),120000)
+        && (!('songUrl' in d) || d.songUrl.matches('https://.*'));
+    }
+
+    match /cards/{id} {
+      allow read: if true;
+      allow create, update: if isOwner(id) && validCard(request.resource.data);
+      allow delete: if isAdmin();
+    }
+    match /voices/{id} {
+      allow read: if true;
+      allow create, update: if isOwner(id)
+        && request.resource.data.keys().hasOnly(['data'])
+        && okStr(request.resource.data.data, 190000);
+      allow delete: if isAdmin() || isOwner(id);
+    }
+  }
+}
