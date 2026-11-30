@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>雨山麻吉小檔案</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1431;--hi:#1b2552;--lo:#050818;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f7d6ee'/%3E%3Cstop offset='.5' stop-color='%23b6f1e4'/%3E%3Cstop offset='1' stop-color='%23b5c6ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='1.6' opacity='.26'%3E%3Cpath d='M30 60c0-22 34-22 34 0s-26 22-26 4 18-12 18 0'/%3E%3Cpath d='M120 150c0-26 40-26 40 0s-30 26-30 4 22-14 22 0'/%3E%3Cpath d='M20 170q30-24 60 0t60 0'/%3E%3Cpath d='M150 40q20-16 40 0t40 0'/%3E%3C/g%3E%3Cg fill='url(%23g)' opacity='.32'%3E%3Cpath d='M100 20l6 4-3 7-7-1z'/%3E%3Cpath d='M190 110l7 3-2 7-7-2z'/%3E%3Cpath d='M60 120l5 3-2 6-6-2z'/%3E%3C/g%3E%3C/svg%3E");--tx:#e9eefc;--sub:#9aa6c4;--pearl:linear-gradient(135deg,#d5f7ee,#9fe6dc 28%,#9fc0ff 52%,#c8b6ff 76%,#d5f7ee);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100dvh;overflow-x:hidden;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;color:var(--tx);background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:.9;background:radial-gradient(circle at 15% 8%,#b5c6ff18,transparent 40%),radial-gradient(circle at 90% 85%,#b6f1e418,transparent 45%),var(--pat)}
+#app{max-width:560px;margin:auto;padding:12px 16px 8px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+h1{margin:0;white-space:nowrap;font-size:17px;letter-spacing:3px;background:var(--pearl);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:10px}
+.tab{border:0;color:var(--sub);background:var(--bg);border-radius:16px;padding:9px 14px;font-size:14px;font-family:inherit;box-shadow:5px 5px 11px var(--lo),-5px -5px 11px var(--hi)}
+.tab.on{color:#fff;box-shadow:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi)}
+.neu{background:var(--bg);border-radius:26px;padding:22px 18px;box-shadow:10px 10px 22px var(--lo),-10px -10px 22px var(--hi),inset 1px 1px 0 #ffffff12;border:2px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--pearl) border-box}
+.chip{display:inline-block;font-size:12px;letter-spacing:1px;padding:5px 13px;border-radius:14px;color:#cfe0ff;box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi)}
+h2{font-size:23px;margin:16px 0 4px;font-weight:800}
+p{line-height:1.6;color:var(--sub)}
+.in{width:100%;margin-top:14px;font:inherit;font-size:18px;color:var(--tx);background:var(--bg);border:0;outline:0;border-radius:18px;padding:15px 16px;box-shadow:inset 6px 6px 12px var(--lo),inset -6px -6px 12px var(--hi)}
+.in::placeholder{color:#6d7694}
+.hint{font-size:13px;color:var(--sub);min-height:18px;margin-top:8px}
+.prog{height:10px;border-radius:6px;margin:0 2px 16px;box-shadow:inset 3px 3px 6px var(--lo),inset -3px -3px 6px var(--hi);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--pearl);border-radius:6px;transition:width .35s}
+.bar{position:sticky;bottom:0;display:flex;gap:14px;padding:16px 2px 12px;margin-top:6px;background:linear-gradient(#0000,var(--bg) 35%)}
+.btn{flex:1;font:inherit;font-size:17px;color:var(--tx);background:var(--bg);border:0;border-radius:20px;padding:15px 12px;cursor:pointer;box-shadow:7px 7px 15px var(--lo),-7px -7px 15px var(--hi),inset 1px 1px 0 #ffffff12}
+.btn:active{box-shadow:inset 5px 5px 10px var(--lo),inset -5px -5px 10px var(--hi)}
+.btn:disabled{opacity:.4}
+.btn.go{border:2px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--pearl) border-box;font-weight:800}
+.btn.sm{flex:none;padding:10px 14px;font-size:14px;border-radius:16px}
+.col{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.warn{margin-top:16px;padding:14px;border-radius:18px;font-size:14px;line-height:1.6;color:#bff3e8;box-shadow:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi)}
+#pad{width:100%;max-width:340px;aspect-ratio:1;display:block;margin:16px auto 0;border-radius:26px;background:#fbf8ef;touch-action:none;box-shadow:inset 0 0 0 5px var(--bg),0 0 0 3px #b5c6ff66,8px 8px 18px var(--lo),-8px -8px 18px var(--hi)}
+.tools{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.sw{width:30px;height:30px;border-radius:50%;box-shadow:3px 3px 6px var(--lo),-3px -3px 6px var(--hi)}
+.sw.on{outline:3px solid #bff3e8;outline-offset:2px}
+.pv{width:100%;display:block;border-radius:16px;margin-top:14px;box-shadow:6px 6px 16px var(--lo),-4px -4px 12px var(--hi)}
+.media{margin-top:14px;padding:12px;border-radius:18px;box-shadow:inset 5px 5px 10px var(--lo),inset -5px -5px 10px var(--hi)}
+.media audio{width:100%;height:42px}
+.media iframe{width:100%;border:0;border-radius:14px;display:block}
+.lbl{font-size:13px;color:var(--sub);margin:0 0 8px}
+.wide #app{max-width:720px}
+.spine{position:absolute;left:-3px;top:0;bottom:0;width:7px;border-radius:4px;background:var(--pearl);z-index:9;opacity:.8}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--sub);border-radius:20px;box-shadow:inset 8px 8px 16px var(--lo),inset -8px -8px 16px var(--hi)}
+#cam{transform-origin:0 50%;will-change:transform}
+#book{position:relative;width:100%;aspect-ratio:4/3;perspective:1600px;perspective-origin:30% 45%;touch-action:none;user-select:none;-webkit-user-select:none;margin-top:4px}
+#book::before{content:"";position:absolute;inset:1% 0 -2% 0;border-radius:10px;box-shadow:0 16px 36px #000c;pointer-events:none}
+.tip{position:absolute;left:0;right:0;bottom:8.5%;text-align:center;z-index:20;pointer-events:none;font-size:clamp(12px,3.4vw,15px);color:#bff3e8;text-shadow:0 1px 6px #041030;animation:pl 1.8s ease-in-out infinite}
+@keyframes pl{50%{opacity:.35;transform:translateX(5px)}}
+.ql{display:block;font-size:18px;font-weight:800;margin-top:14px}
+.q+.q{margin-top:30px}
+.q .in{margin-top:10px}
+.cwrap{text-align:center;margin:4px 0}
+#vBook{display:flex;flex-direction:column;justify-content:center;min-height:calc(100dvh - 130px)}
+.hero{display:block;width:62%;margin:-4px auto 0;filter:drop-shadow(0 8px 14px #000a)}
+.info{text-align:center;color:var(--sub);font-size:13px;margin:16px 0 4px}
+#zwrap{position:relative;touch-action:none}#zwrap.zoomed{overflow:hidden;border-radius:12px}#zm{transform-origin:0 0;will-change:transform}
+.pager{display:flex;align-items:center;gap:10px;margin-top:14px}.pager .btn{flex:1;min-height:48px;font-size:16px}.pager .num{min-width:70px;text-align:center;color:var(--sub);font-size:14px}
+.seg{display:flex;gap:10px;margin-top:14px}.seg button{flex:1;font:inherit;font-size:14px;padding:9px;border:0;border-radius:14px;color:var(--sub);background:var(--bg);box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi)}.seg .on{color:var(--tx);font-weight:800;box-shadow:4px 4px 10px var(--lo),-4px -4px 10px var(--hi)}
+.pv.st{max-width:300px;margin-left:auto;margin-right:auto}
+[hidden]{display:none!important}
+.tip2{margin-top:16px;padding:14px;border-radius:18px;font-size:14px;line-height:1.6;color:#d5f7ee;box-shadow:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi)}
+.tip2 b,.warn b{color:#fff}
+.vsel{display:flex;gap:14px;margin-top:12px}
+.vt{flex:1;position:relative;font:inherit;color:var(--sub);background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(135deg,#2a3568,#2a3568) border-box;border:2px solid transparent;border-radius:20px;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;box-shadow:6px 6px 14px var(--lo),-6px -6px 14px var(--hi)}
+.vt.on{color:var(--tx);background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--pearl) border-box;box-shadow:inset 3px 3px 8px var(--lo),inset -3px -3px 8px var(--hi)}
+.vt .th{height:92px;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.vt .th img{max-height:92px;max-width:100%;border-radius:8px;box-shadow:2px 3px 8px #000a}
+.vt b{font-size:15px}.vt small{font-size:12px}
+.bdg{position:absolute;top:-9px;right:-4px;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,#f58529,#dd2a7b 50%,#8134af);padding:3px 10px;border-radius:12px;box-shadow:0 2px 6px #000a}
+.pulse{color:#f8e7b4;text-align:center;font-size:14px;animation:pu 1.6s ease-in-out infinite}
+@keyframes pu{50%{opacity:.4}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><h1><img id="hl" alt="" style="height:30px;vertical-align:middle;margin-right:8px">雨山麻吉小檔案</h1><nav><button class="tab on" id="tFill">填寫</button><button class="tab" id="tBook">小冊子 <span id="cnt">0</span></button></nav></header>
+<section id="vFill"></section>
+<section id="vBook" hidden>
+  <div id="zwrap"><div id="zm"><div id="cam"><div id="book"></div></div></div></div>
+  <div class="pager" id="pager" hidden><button class="btn" id="pPrev">‹ 上一頁</button><span class="num" id="pNum"></span><button class="btn" id="pNext">下一頁 ›</button></div>
+  <div class="info" id="info"></div>
+  <div class="cwrap"><button class="btn sm" id="toMine">‹ 回到我的檔案</button> <button class="btn sm" id="zReset" hidden>還原大小</button> <button class="btn sm" id="toCover" hidden>↩ 回到封面</button></div>
+  <div class="media" id="dock" hidden></div>
+</section>
+</div>
+<script src="firebase-config.js"></script>
+<script src="assets.js"></script>
+<script src="card.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+/* 字數上限用「版面寬度」計算：中文 1、英數 0.5（單位＝一個中文字寬）。上限依各欄位在檔案圖/限動版可用寬度（縮字不超過約 72%）決定，確保不破壞排版。 */
+const MAX_EDITS=3; /* 放進小冊子之後，最多還能修改幾次（規則端也會強制） */
+const wlen=t=>{let w=0;for(const ch of t){const c=ch.codePointAt(0);w+=c<=0x7f?.5:c>0xffff?1.6:1}return w};
+const PAGES=[
+ {g:'關於你',qs:[{k:'nick',q:'你的綽號是？',ph:'例如：小雨',cap:11},{k:'age',q:'年齡？',ph:'例如：25（也可以寫「秘密」）',cap:6},{k:'ig',q:'IG 帳號（可略過）',ph:'@yourname',cap:11.5}]},
+ {g:'一句話與最愛',qs:[{k:'bio',q:'用 11 個字介紹自己',ph:'最多 11 個字',max:11,count:1},{k:'food',q:'最愛的食物',cap:6}]},
+ {g:'我的最愛…',qs:[{k:'color',q:'最愛的顏色',cap:6},{k:'subject',q:'最愛的科目',cap:6},{k:'animal',q:'最愛的動物',cap:6}]},
+ {g:'我的最愛…',qs:[{k:'band',q:'最愛的樂團',cap:6},{k:'movie',q:'最愛的電影',cap:6}]},
+ {g:'時光信箋',qs:[{k:'kid',q:'我小時候想做什麼？',cap:21},{k:'now',q:'我現在想做什麼？',cap:21}]},
+ {g:'時光信箋',qs:[{k:'grown',q:'長大後的感覺是？',cap:21},{k:'say',q:'想對小時候的自己說…',cap:21}]},
+ {g:'聲音與音樂',qs:[{t:'voice',k:'sound',q:'喜歡的聲音',ph:'例如：下雨聲',cap:13},{t:'song',k:'song',q:'近期推薦的一首歌',ph:'歌名 / 歌手',cap:11}]},
+ {g:'畫自己',draw:1}
+];
+let ME=null,mine=null,opened=false,step=-1,data={},cards=[],db=null,idx=0,L=[],busy=false,drag=null;
+let editing=false;
+let penColor='#1a2a5e',eraser=false,padDirty=false,rec=null;
+const V=$('#vFill'),book=$('#book');
+
+$('#hl').src=A.logo;
+/* ===== media helpers ===== */
+function embedOf(u){try{const x=new URL(u);if(x.protocol!=='https:')return null;const h=x.hostname.replace(/^(www|m)\./,'');
+ if(h==='youtu.be'){const id=x.pathname.slice(1);if(id)return{src:'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id),h:210}}
+ if(h==='youtube.com'||h==='music.youtube.com'){const id=x.searchParams.get('v');if(id)return{src:'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id),h:210}}
+ if(h==='open.spotify.com'){const m=x.pathname.match(/\/(track|album|playlist|episode)\/([A-Za-z0-9]+)/);if(m)return{src:`https://open.spotify.com/embed/${m[1]}/${m[2]}`,h:152}}
+ if(h==='soundcloud.com')return{src:'https://w.soundcloud.com/player/?color=%23b5c6ff&url='+encodeURIComponent(u),h:120}
+ if(h==='music.apple.com')return{src:'https://embed.music.apple.com'+x.pathname+x.search,h:175}}catch(e){}return null}
+function songEl(url){return null;const e=embedOf(url);if(!e)return null;const f=document.createElement('iframe');f.src=e.src;f.height=e.h;f.allow='autoplay; encrypted-media; fullscreen';f.loading='lazy';return f}
+function pickMime(){return['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg;codecs=opus'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||''}
+function record(stream,ms){return new Promise((res,rej)=>{const m=pickMime(),r=new MediaRecorder(stream,{...(m?{mimeType:m}:{}),audioBitsPerSecond:24000}),ch=[];rec=r;r.ondataavailable=e=>e.data.size&&ch.push(e.data);r.onstop=()=>res(new Blob(ch,{type:r.mimeType||m}));r.onerror=rej;r.start();setTimeout(()=>r.state!=='inactive'&&r.stop(),ms)})}
+const b2u=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+async function compressFile(file){const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();await ac.resume();const buf=await ac.decodeAudioData(await file.arrayBuffer()),dest=ac.createMediaStreamDestination(),src=ac.createBufferSource();src.buffer=buf;src.connect(dest);const p=record(dest.stream,Math.min(buf.duration,12)*1000+250);src.start();const b=await p;ac.close();return b}
+
+/* ===== wizard ===== */
+const html=h=>{V.innerHTML=h};
+function intro(){step=-1;inWizard=false;if(mine){data={...mine.data};return mineScreen()}html(`${draftBox()}<div class="neu"><img class="hero" src="${A.frame}" alt=""><span class="chip">雨山祭</span><h2>來做一張你的麻吉小檔案</h2><p>依序回答幾個小問題，最後會生成一張完整的檔案圖，並放進可以翻頁的小冊子。</p><div class="tip2">💡 <b>小提醒：</b>一個人只能填一次喔！放進小冊子後，還可以再修改 ${MAX_EDITS} 次，所以慢慢填、確認好再送出就可以了。</div><div class="warn"><b>⚠️ 公開閱覽提醒：</b><br>小冊子開放大眾翻閱，內容也可能被拍攝並上傳到網路。請只填寫願意公開分享的資訊，避免提供個人隱私或敏感內容。</div></div><div class="bar"><button class="btn go" id="go">開始填寫</button></div>`);$('#go').onclick=()=>{clearDraft();show(0)};bindDraft()}
+const esc=s=>(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+function qHTML(s){
+  let h=`<div class="q"><label class="ql" for="in_${s.k}">${s.q}</label><input class="in" id="in_${s.k}" maxlength="${s.cap?Math.ceil(s.cap*2):s.max}" placeholder="${s.ph||''}" value="${esc(data[s.k])}" autocomplete="off"><div class="hint" id="ct_${s.k}"></div>`;
+  if(s.t==='voice')h+=`<div class="media"><p class="lbl">想附上聲音嗎？（選填，最長 12 秒）</p><div class="tools" style="margin:0"><button class="btn sm" id="mic">🎙 錄音</button><button class="btn sm" id="fileb">選擇音檔</button><button class="btn sm" id="vdel" hidden>移除</button></div><input type="file" id="file" accept="audio/*" hidden><div id="vprev" style="margin-top:10px"></div><div class="hint" id="vmsg"></div></div>`;
+  if(s.t==='song')h+=`<input class="in" id="url" type="url" inputmode="url" placeholder="貼上歌曲連結（選填）" value="${esc(data.songUrl)}" style="font-size:16px"><div id="sprev" style="margin-top:12px"></div><div class="hint" id="smsg"></div>`;
+  return h+'</div>'}
+function show(i){
+  step=i;inWizard=true;saveDraft();const p=PAGES[i];let body;
+  if(p.draw)body=`<h2>畫一張自畫像</h2><p class="hint" id="phint">用手指直接畫一張自畫像吧（可略過）。</p><canvas id="pad" width="360" height="360"></canvas><div class="tools">${['#1a2a5e','#e0384f','#f2a31b','#2fa36b','#2f6fe0','#8a4fd0'].map((c,j)=>`<span class="sw ${j?'':'on'}" data-c="${c}" style="background:${c}"></span>`).join('')}</div><div class="tools"><button class="btn sm" id="er">橡皮擦</button><button class="btn sm" id="clr">清除</button></div>`;
+  else body=p.qs.map(qHTML).join('');
+  html(`<div class="prog"><i style="width:${Math.round(i/PAGES.length*100)}%"></i></div><div class="neu"><span class="chip">${p.g}　${i+1} / ${PAGES.length}</span>${body}</div><div class="bar" style="flex-wrap:wrap"><button class="btn" id="bk2">上一步</button><button class="btn go" id="nx2">${i==PAGES.length-1?'完成':'下一步'}</button>${editing?'<button class="btn" id="ed2" style="flex:1 1 100%">儲存修改結束編輯</button>':''}</div>`);
+  window.scrollTo({top:0,behavior:'smooth'});
+  $('#bk2').onclick=()=>{save();i?show(i-1):intro()};$('#nx2').onclick=()=>{if(busy)return;save();i==PAGES.length-1?finish(editing?'mine':'wizard'):show(i+1)};if($('#ed2'))$('#ed2').onclick=()=>{if(busy)return;save();finish('mine')};
+  if(p.draw)return initPad();
+  const ins=p.qs.map(s=>$('#in_'+s.k));
+  p.qs.forEach((s,j)=>{const inp=ins[j],show2=()=>{$('#ct_'+s.k).textContent=s.count?`${inp.value.length} / 11 字`:s.cap?`最多 ${Math.floor(s.cap)} 字`:''},
+      upd=()=>{if(s.cap){let v=Array.from(inp.value);while(v.length&&wlen(v.join(''))>s.cap)v.pop();if(v.length!==Array.from(inp.value).length)inp.value=v.join('')}show2()};
+    inp.oninput=e=>{if(e&&e.isComposing)show2();else upd()};inp.addEventListener('compositionend',upd);upd();
+    inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ins[j+1]?ins[j+1].focus():$('#nx2').click()}}});
+  p.qs.forEach(s=>{if(s.t==='voice')initVoice();if(s.t==='song')initSong()});
+  ins[0].focus({preventScroll:true});
+}
+function save(){const p=PAGES[step];if(!p)return;if(p.draw){if(padDirty)data.portrait=exportPad();return}p.qs.forEach(s=>{data[s.k]=$('#in_'+s.k).value.trim();if(s.t==='song')data.songUrl=$('#url').value.trim()})}
+function initPad(){
+  const p=$('#pad'),c=p.getContext('2d');c.fillStyle='#fbf8ef';c.fillRect(0,0,360,360);c.lineCap=c.lineJoin='round';padDirty=false;
+  if(data.portrait)loadImg(data.portrait).then(im=>{if(im){c.drawImage(im,0,0,360,360)}});
+  let on=false,lx,ly;const pos=e=>{const r=p.getBoundingClientRect();return[(e.clientX-r.left)*360/r.width,(e.clientY-r.top)*360/r.height]};
+  const dr=e=>{const[x,y]=pos(e);c.strokeStyle=eraser?'#fbf8ef':penColor;c.lineWidth=eraser?24:5;c.beginPath();c.moveTo(lx,ly);c.lineTo(x+.01,y);c.stroke();lx=x;ly=y};
+  p.onpointerdown=e=>{on=true;[lx,ly]=pos(e);p.setPointerCapture(e.pointerId);padDirty=true;dr(e)};p.onpointermove=e=>on&&dr(e);p.onpointerup=p.onpointercancel=()=>on=false;
+  document.querySelectorAll('.sw').forEach(w=>w.onclick=()=>{penColor=w.dataset.c;eraser=false;document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===w))});
+  $('#er').onclick=()=>eraser=!eraser;$('#clr').onclick=()=>{c.fillStyle='#fbf8ef';c.fillRect(0,0,360,360);padDirty=false;delete data.portrait}
+}
+function exportPad(){const t=document.createElement('canvas');t.width=t.height=320;t.getContext('2d').drawImage($('#pad'),0,0,320,320);return t.toDataURL('image/jpeg',.72)}
+function initVoice(){
+  const msg=t=>$('#vmsg').textContent=t,prev=()=>{const w=$('#vprev');w.innerHTML='';$('#vdel').hidden=!data.voice;if(data.voice){const a=document.createElement('audio');a.controls=true;a.src=data.voice;w.appendChild(a)}};prev();
+  const set=async b=>{const u=await b2u(b);if(u.length>190000){msg('音檔太大，請縮短或換一個。');return}data.voice=u;msg('');prev()};
+  $('#vdel').onclick=()=>{delete data.voice;prev()};
+  $('#fileb').onclick=()=>$('#file').click();
+  $('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;busy=true;msg('壓縮處理中…（最長約 12 秒）');try{await set(await compressFile(f))}catch(x){msg('這個音檔無法處理，請換一個或改用錄音。')}busy=false;e.target.value=''};
+  $('#mic').onclick=async()=>{const b=$('#mic');if(rec&&rec.state==='recording'){rec.stop();return}
+    try{const st=await navigator.mediaDevices.getUserMedia({audio:true});b.textContent='■ 停止';msg('錄音中…（12 秒自動停止）');busy=true;const blob=await record(st,12000);st.getTracks().forEach(t=>t.stop());b.textContent='🎙 重錄';busy=false;await set(blob)}
+    catch(x){busy=false;b.textContent='🎙 錄音';msg('無法使用麥克風，請改選音檔。')}}
+}
+function initSong(){
+  const u=$('#url'),pv=$('#sprev'),m=$('#smsg');let t;
+  const upd=()=>{const v=u.value.trim();pv.innerHTML='';m.textContent=!v?'選填。小冊子裡會出現「開啟連結聆聽」按鈕。':/^https:\/\//.test(v)?'✓ 連結已記下':'請貼上 https 開頭的網址。'};
+  u.oninput=()=>{clearTimeout(t);t=setTimeout(upd,500)};upd();
+}
+/* ===== 我的檔案（每支手機一份，可修改）===== */
+const MK='rm:mine';
+const DK='rm:draft';let inWizard=false;
+function saveDraft(){try{if(step<0)return;localStorage.setItem(DK,JSON.stringify({step,editing,data,t:Date.now()}))}catch(e){try{const d={...data};delete d.voice;localStorage.setItem(DK,JSON.stringify({step,editing,data:d,t:Date.now()}))}catch(_){}}}
+function loadDraft(){try{const o=JSON.parse(localStorage.getItem(DK)||'null');if(!o||!o.data||!(o.step>=0&&o.step<PAGES.length))return null;if(o.step===0&&!Object.values(o.data).some(v=>v))return null;return o}catch(e){return null}}
+function clearDraft(){try{localStorage.removeItem(DK)}catch(e){}}
+function flushDraft(){if(!inWizard)return;try{save()}catch(e){}saveDraft()}
+addEventListener('pagehide',flushDraft);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushDraft()});
+function draftBox(){const dr=loadDraft();if(!dr)return '';return `<div class="neu" id="drf"><span class="chip">上次的進度</span><h2 style="font-size:20px">要繼續上次的進度嗎？</h2><p class="hint">你上次填到第 ${dr.step+1} / ${PAGES.length} 頁${dr.editing?'（修改我的檔案）':''}，內容還保留著。</p><div class="col"><button class="btn go" id="drGo">繼續上次進度</button><button class="btn" id="drNo">不用，重新開始</button></div></div>`}
+function bindDraft(){const dr=loadDraft();if(!dr||!$('#drGo'))return;$('#drGo').onclick=()=>{data={...dr.data};editing=!!dr.editing;show(dr.step)};$('#drNo').onclick=()=>{clearDraft();intro()}}
+function loadMine(){try{const o=JSON.parse(localStorage.getItem(MK)||'null');return o&&o.data?o:null}catch(e){return null}}
+function saveMine(){try{localStorage.setItem(MK,JSON.stringify(mine))}catch(e){try{const m={...mine,data:{...mine.data}};delete m.data.voice;localStorage.setItem(MK,JSON.stringify(m))}catch(_){}}}
+mine=loadMine();
+const devId=()=>{try{let v=localStorage.getItem('rm:me');if(!v){v='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('rm:me',v)}return v}catch(e){return 'd'+Math.random().toString(36).slice(2,12)}};
+const toBlob=(cv,t,q)=>new Promise(r=>cv.toBlob(r,t,q));
+async function saveBlob(blob,name){try{if(!window.claude)throw 0;const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:name,data:blob})}catch(e){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}}
+const sameData=(a,b)=>{try{const n=o=>JSON.stringify(Object.keys(o||{}).filter(k=>o[k]!==''&&o[k]!=null&&k!=='voiceLocal').sort().map(k=>[k,o[k]]));return n(a)===n(b)}catch(e){return false}};
+const editsLeft=()=>(mine&&mine.everSubmitted)?Math.max(0,MAX_EDITS-(mine.rev||0)):MAX_EDITS;
+let igSeen=false;
+async function mineScreen(){
+  editing=false;inWizard=false;
+  const ever=mine.everSubmitted,sync=mine.synced,left=editsLeft(),used=ever&&left<=0;const pend=ever&&!sync&&left>0;
+  const st=!ever?'尚未放進小冊子':sync?'✓ 已放進小冊子':'你的修改還沒更新到小冊子';
+  const note=!ever?'一個人只能有一份檔案。放進小冊子之前，可以隨時修改。':used?'一個人只能有一份檔案，你已經用完修改次數，檔案不能再更新了。':`一個人只能有一份檔案。放進小冊子後還可以修改 ${left} 次。`;
+  html(`${(()=>{const d=loadDraft();return d&&d.editing?draftBox():''})()}<div class="neu"><span class="chip">我的檔案</span><h2>你已經有一份麻吉小檔案囉</h2><div class="hint">${st}</div><img class="pv" id="mpv" alt="" style="min-height:120px"><p class="hint">${note}</p></div><div class="col">${pend?`<button class="btn go" id="sub">更新小冊子（還可更新 ${left} 次）</button>`:`<button class="btn go" id="m2" ${used?'disabled':''}>${used?'✏️ 修改次數已用完':ever?`✏️ 修改我的檔案（還可 ${left} 次）`:'✏️ 修改我的檔案'}</button>`}<button class="btn" id="m1">前往儲存圖片</button><button class="btn" id="m3">翻閱小冊子</button><div class="hint" id="msg"></div></div>`);
+  bindDraft();$('#m1').onclick=()=>finish('mine');if($('#sub'))$('#sub').onclick=submit;if($('#m2'))$('#m2').onclick=()=>{editing=true;show(0)};$('#m3').onclick=()=>go('book');
+  const cv=document.createElement('canvas');cv.width=1200;cv.height=900;await document.fonts.ready;await drawCard(cv,mine.data);const el=$('#mpv');if(el)el.src=cv.toDataURL('image/jpeg',.82)}
+async function finish(from){
+  from=from||'wizard';inWizard=false;clearDraft();
+  const ch=document.createElement('canvas'),cs=document.createElement('canvas');ch.width=1200;ch.height=900;cs.width=1080;cs.height=1920;
+  await document.fonts.ready;await drawCard(ch,data);await drawStory(cs,data);
+  const[bh,bs]=await Promise.all([toBlob(ch,'image/png'),toBlob(cs,'image/jpeg',.92)]);
+  const F2={S:{u:URL.createObjectURL(bs),f:new File([bs],'雨山麻吉小檔案-IG限動.jpg',{type:'image/jpeg'}),b:bs,n:'雨山麻吉小檔案-IG限動.jpg'},H:{u:URL.createObjectURL(bh),f:new File([bh],'雨山麻吉小檔案.png',{type:'image/png'}),b:bh,n:'雨山麻吉小檔案.png'}};
+  /* 到完成頁就先存成草稿；內容沒改的話不要把狀態改成「尚未更新」 */
+  if(!(mine&&mine.synced&&sameData(data,mine.data))){mine={...(mine||{}),id:ME||'local',data:{...data},synced:false};saveMine()}
+  const ever=!!mine.everSubmitted,synced=ever&&!!mine.synced,left=editsLeft(),blocked=ever&&!synced&&left<=0;
+  const subLabel=!ever?'放進小冊子':synced?'回到小冊子':blocked?'修改次數已用完':`更新小冊子（還可更新 ${left} 次）`;
+  const HINT={
+    H:!ever?'這一版就是小冊子裡會顯示的樣子。確認沒問題，按下方「放進小冊子」。':synced?'這一版就是目前小冊子裡的樣子。想看小冊子，按下方「回到小冊子」。':blocked?'修改次數已用完，無法再更新小冊子；你還是可以儲存或分享圖片。':`按下方「更新小冊子」會把修改放進小冊子，更新後還剩 ${left-1} 次。`,
+    S:'這一版是給 IG 限動用的直式圖片，只能儲存或分享，不會放進小冊子。'};
+  html(`<div class="neu"><span class="chip">完成</span><h2>你的麻吉小檔案</h2><p class="hint" style="margin:6px 0 0">選一個版本，再儲存或分享：</p><div class="vsel"><button class="vt on" id="tH"><span class="th"><img src="${F2.H.u}" alt=""></span><b>橫式版</b><small>放進小冊子用</small></button><button class="vt" id="tS"><span class="th"><img src="${F2.S.u}" alt=""></span><b>IG 限動版</b><small>分享、存相簿</small></button></div><p class="hint pulse" id="igcue">想發 IG 限動？點上面的「IG 限動版」 👆</p><p class="hint" id="tabhint" style="margin:8px 0 0"></p><img class="pv" id="pvi" src="${F2.H.u}" alt="檔案圖"><p class="hint" id="igwarn" hidden style="margin:10px 0 0">📌 IG 版因為版面有限，只保留「我的最愛」裡的食物、樂團、電影、推薦的歌，也不顯示 IG 帳號。圖中「時光信箋」右上角的半透明框，是預留給 IG「輪到你了」貼圖的位置，貼上貼圖後框就會被蓋住。</p><div class="col" style="margin-top:16px"><button class="btn go" id="sub" ${blocked?'disabled':''}>${subLabel}</button><button class="btn go" id="share" hidden>📤 分享到 IG 限動</button><button class="btn" id="save">儲存這一版到相簿</button></div><p class="hint">按「分享」會打開手機的分享選單，選 Instagram 就能發限動；也可以先儲存到相簿，再從 IG 選照片。長按圖片也能儲存。</p><div class="hint" id="msg"></div></div><div class="bar one" id="bar3"><button class="btn" id="bk3">‹ 上一步</button></div>`);
+  let cur='H';
+  const tab=k=>{cur=k;if(k==='S')igSeen=true;$('#tS').classList.toggle('on',k==='S');$('#tH').classList.toggle('on',k==='H');const im=$('#pvi');im.src=F2[k].u;im.classList.toggle('st',k==='S');$('#tabhint').textContent=HINT[k];$('#igwarn').hidden=k!=='S';$('#sub').hidden=k==='S';$('#share').hidden=k!=='S';$('#igcue').hidden=igSeen||k==='S'};tab('H');
+  $('#tS').onclick=()=>tab('S');$('#tH').onclick=()=>tab('H');
+  $('#bk3').onclick=()=>{from==='mine'?mineScreen():show(PAGES.length-1)};
+  $('#save').onclick=async()=>{await saveBlob(F2[cur].b,F2[cur].n);$('#msg').textContent='若沒有自動儲存，請長按上方圖片，選「儲存圖片」。'};
+  $('#share').onclick=async()=>{const x=F2[cur];
+    try{if(navigator.canShare&&navigator.canShare({files:[x.f]})){await navigator.share({files:[x.f],title:'雨山麻吉小檔案'});return}}catch(e){if(e&&e.name==='AbortError')return}
+    await saveBlob(x.b,x.n);$('#msg').textContent='這個瀏覽器不支援直接分享，已改為儲存圖片。存好後到 IG 選這張照片就能發限動。'};
+  $('#sub').onclick=synced?()=>{idx=0;mineDone=true;go('book')}:submit;
+}
+async function submit(){
+  const b=$('#sub');b.disabled=true;const msg=t=>{$('#msg').textContent=t};
+  const created=(mine&&mine.createdAt)||Date.now(),rec2={...data,createdAt:created};delete rec2.voice;delete rec2.voiceId;delete rec2.voiceLocal;if(!rec2.songUrl||!/^https:\/\//.test(rec2.songUrl))delete rec2.songUrl;
+  try{
+    rec2.rev=(mine&&mine.everSubmitted)?(mine.rev||0)+1:0;
+    if(rec2.rev>MAX_EDITS){b.disabled=false;msg('修改次數已用完，無法再更新。');return}
+    if(db&&!ME){b.disabled=false;msg('無法建立這支手機的身分，請稍後再試（管理者請確認 Firebase 已啟用「匿名」登入）。');return}
+    if(db){
+      try{const ex=await db.doc('cards/'+ME).get();if(ex.exists){const d0=ex.data()||{};rec2.rev=(d0.rev||0)+1;if(d0.createdAt)rec2.createdAt=d0.createdAt}else rec2.rev=0}catch(e){}
+      if(rec2.rev>MAX_EDITS){b.disabled=false;mine={...mine,rev:MAX_EDITS,everSubmitted:true};saveMine();msg('修改次數已用完，無法再更新。');return}
+      if(data.voice){await db.doc('voices/'+ME).set({data:data.voice,rev:rec2.rev});rec2.voiceId=ME}
+      else if(mine&&mine.hadVoice){try{await db.doc('voices/'+ME).set({data:'',rev:rec2.rev})}catch(e){}}
+      await db.doc('cards/'+ME).set(rec2);
+      if(FB&&loadedAt){const o={...rec2,_id:ME},k=cards.findIndex(c=>c._id===ME);if(k>=0)cards[k]=o;else cards.push(o)}
+    }else{const o={...rec2,_id:'local'};if(data.voice){o.voiceLocal=data.voice;o.voiceId='local'}const k=cards.findIndex(c=>c._id==='local');if(k>=0)cards[k]=o;else cards.push(o);count()}
+    mine={...mine,id:ME||'local',data:{...data},createdAt:rec2.createdAt,rev:rec2.rev,everSubmitted:true,synced:true,hadVoice:!!data.voice};saveMine();
+    clearDraft();idx=0;mineDone=true;go('book')}catch(e){b.disabled=false;DIAG.writeErr=errTxt(e);msg('送出失敗'+(e&&e.code?'（'+e.code+'）':'')+'，可能沒有寫入權限或網路不穩，請稍後再試。')}
+}
+
+/* ===== booklet: smooth page-curl (one canvas, no strips) ===== */
+const sorted=()=>cards.slice().sort((a,b)=>((a.createdAt||0)-(b.createdAt||0))||String(a._id||'').localeCompare(String(b._id||''))); /* 先放進小冊子的在前面，頁碼由小到大 */
+function stamp(c,i){const x=c.getContext('2d'),k=c.width/1200;x.save();x.setTransform(k,0,0,k,0,0);x.textAlign='right';x.textBaseline='alphabetic';x.font=`400 21px ${F}`;x.fillStyle='#dcecffcc';x.fillText('第 '+(i+1)+' 頁',1104,835);x.restore()}
+const camEl=$('#cam'),mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},cache={};
+let buildTok=0,rsT;
+const camSet=z=>{camEl.style.transform=`translateX(${(50*z).toFixed(2)}%) scale(${(1-.5*z).toFixed(4)})`};
+const slowLift=dir=>dir==1?k=>Math.pow(ease(k),1.4):k=>1-Math.pow(1-ease(k),1.4);
+const ease=k=>-(Math.cos(Math.PI*k)-1)/2;
+const FB=!!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey);
+const DIAG={mode:'',uid:'',initErr:'',authErr:'',loadMsg:'',writeErr:''};
+const errTxt=e=>((e&&e.code)?e.code+' ':'')+String((e&&e.message)||e||'');
+let loadedAt=0,loadP=null;
+function count(){$('#cnt').textContent=(FB&&!loadedAt)?'':cards.length;if(!$('#vBook').hidden&&!busy&&!drag)build()}
+function vines(x){const vh=690,vw=vh*IM.vine.width/IM.vine.height;x.drawImage(IM.vine,110,105,vw,vh);x.save();x.translate(1200,0);x.scale(-1,1);x.drawImage(IM.vine,110,105,vw,vh);x.restore()}
+function backSrc(cover){const k=cover?'bc':'bp';if(cache[k])return cache[k];const c=mk(900,675),x=c.getContext('2d');x.setTransform(.75,0,0,.75,0,0);
+  if(cover){const g=x.createRadialGradient(600,450,40,600,450,800);g.addColorStop(0,'#1b2566');g.addColorStop(1,'#060a22');x.fillStyle=g;x.fillRect(0,0,1200,900);vines(x);frame(x,42,42,1116,816,28,5);
+    x.globalAlpha=.55;const lw=420,lh=lw*IM.logo.height/IM.logo.width;x.drawImage(IM.logo,600-lw/2,450-lh/2,lw,lh);x.globalAlpha=1}
+  else{const g=x.createLinearGradient(0,0,1200,900);g.addColorStop(0,'#bfe6e0');g.addColorStop(.55,'#a9c5ee');g.addColorStop(1,'#c9bdf0');x.fillStyle=g;x.fillRect(0,0,1200,900);x.globalAlpha=.12;x.strokeStyle='#fff';x.lineWidth=3;for(let i=-900;i<1200;i+=24){x.beginPath();x.moveTo(i,0);x.lineTo(i+900,900);x.stroke()}x.globalAlpha=1}
+  return cache[k]=c}
+function coverSrc(n){const k='cf'+n;if(cache[k])return cache[k];const c=mk(900,675),x=c.getContext('2d');x.setTransform(.75,0,0,.75,0,0);
+  const g=x.createRadialGradient(600,360,40,600,450,820);g.addColorStop(0,'#1b2566');g.addColorStop(1,'#060a22');x.fillStyle=g;x.fillRect(0,0,1200,900);
+  const sh=830,sw=sh*IM.scene.width/IM.scene.height;x.drawImage(IM.scene,600-sw/2,35,sw,sh);vines(x);
+  frame(x,42,42,1116,816,28,6);x.strokeStyle='#9fc0ff66';x.lineWidth=2;rr(x,70,70,1060,760,20);x.stroke();
+  x.textAlign='center';x.fillStyle='#fff';x.shadowColor='#041030';x.shadowBlur=18;x.font=`900 66px ${F}`;x.fillText('雨山麻吉小檔案',600,672);x.shadowBlur=8;x.fillStyle='#d5f7ee';x.font=`600 26px ${F}`;x.fillText(`共 ${n} 份檔案`,600,722);
+  return cache[k]=c}
+function emptySrc(){if(cache.em)return cache.em;const c=mk(900,675),x=c.getContext('2d');x.setTransform(.75,0,0,.75,0,0);
+  const g=x.createRadialGradient(600,360,40,600,450,820);g.addColorStop(0,'#1b2566');g.addColorStop(1,'#060a22');x.fillStyle=g;x.fillRect(0,0,1200,900);
+  x.textAlign='center';x.fillStyle='#9aa6c4';x.font=`700 46px ${F}`;x.fillText('小冊子還是空的',600,420);x.font=`500 30px ${F}`;x.fillText('來當第一位吧',600,480);return cache.em=c}
+/* 舞台：一張橫跨左右兩頁的 canvas（書脊在正中央）。翻頁中的紙用「很多條 1~2px 的細縱列」畫在同一張畫布上，
+   每一列依彎曲角度連續計算位置與明暗，所以看不到任何接縫或條紋。 */
+let stg=null,imgs={},coverF=0,turn=null;
+function makeStage(W){
+  const dpr=Math.min(window.devicePixelRatio||1,2,1200/W),pw=Math.round(W*dpr),ph=Math.round(W*.75*dpr),my=Math.round(ph*.4),mx=Math.round(pw*.12);
+  const cv=document.createElement('canvas');cv.width=pw*2+2*mx;cv.height=ph+2*my;
+  cv.style.cssText=`position:absolute;left:${(-(pw+mx)/pw*100).toFixed(3)}%;width:${((pw*2+2*mx)/pw*100).toFixed(3)}%;top:${(-my/ph*100).toFixed(3)}%;height:${((ph+2*my)/ph*100).toFixed(3)}%;pointer-events:none;z-index:5`;
+  const x=cv.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+  return{cv,x,pw,ph,my,mx,d:1600*dpr}}
+const RF=.045; /* 書脊兩側留白（占頁寬比例）= 鐵圈半徑感 */
+const holeCache=new WeakMap();
+function holed(img,side){ /* 在紙的書脊邊緣打孔（side:'L' 孔在左緣＝右頁正面；'R' 孔在右緣＝背面/左頁） */
+  let m=holeCache.get(img);if(!m){m={};holeCache.set(img,m)}if(m[side])return m[side];
+  const c=mk(img.width,img.height),x=c.getContext('2d');x.drawImage(img,0,0);
+  const W=img.width,H=img.height,per=RF/(1-RF)*W,cx=side==='L'?per*.5:W-per*.5,r=per*.3;
+  for(let i=0;i<7;i++){const y=H*(.1+.8*i/6);
+    x.save();x.beginPath();x.arc(cx,y,r,0,7);x.fillStyle='#050818';x.fill();x.lineWidth=Math.max(1.5,r*.18);x.strokeStyle='rgba(255,255,255,.4)';x.stroke();
+    x.beginPath();x.arc(cx,y,r*.78,Math.PI*.15,Math.PI*1.05);x.lineWidth=Math.max(1,r*.14);x.strokeStyle='rgba(0,0,0,.6)';x.stroke();x.restore()}
+  return m[side]=c}
+function drawGutter(x,pw,ph,R){const g=x.createLinearGradient(pw-R,0,pw+R,0);g.addColorStop(0,'#03050f');g.addColorStop(.5,'#10163a');g.addColorStop(1,'#03050f');x.fillStyle=g;x.fillRect(pw-R,0,2*R,ph)}
+function drawRings(x,pw,ph,R,a){ /* 金屬鐵圈：橫跨書脊、穿過左右兩頁的孔 */
+  if(a<=.01)return;x.save();x.globalAlpha=a;const N=7,hw=1.5*R,t=Math.max(4,R*.36);
+  for(let i=0;i<N;i++){const y=ph*(.1+.8*i/(N-1));
+    x.fillStyle='rgba(0,0,0,.4)';rr(x,pw-hw+t*.15,y-t*.2+t*.45,hw*2,t*.9,t/2);x.fill();
+    const g=x.createLinearGradient(0,y-t/2,0,y+t/2);g.addColorStop(0,'#f6f9ff');g.addColorStop(.3,'#c2cce0');g.addColorStop(.65,'#6f7a93');g.addColorStop(1,'#d3dbec');
+    x.fillStyle=g;rr(x,pw-hw,y-t/2,hw*2,t,t/2);x.fill();
+    x.fillStyle='rgba(255,255,255,.75)';rr(x,pw-hw+t*.6,y-t*.34,hw*2-t*1.2,Math.max(1,t*.16),t*.1);x.fill();
+    x.strokeStyle='rgba(20,28,60,.55)';x.lineWidth=1;rr(x,pw-hw,y-t/2,hw*2,t,t/2);x.stroke()}
+  x.restore()}
+function ringsPass(x,pw,ph,R,lf){ /* 鐵圈穿過孔：紙壓在鐵圈上的那一側被紙遮住，另一側鐵圈在紙上方，並在孔的位置「進洞」 */
+  if(!lf||lf.f<=.001||lf.f>=.999){drawRings(x,pw,ph,R,1);return}
+  const phi=Math.PI*lf.f,xh=pw+1.5*R*Math.cos(phi),dl=.22,big=1e4;
+  if(phi<=Math.PI/2+dl){x.save();x.beginPath();x.rect(-big,-big,big+xh,2*big);x.clip();drawRings(x,pw,ph,R,1);x.restore()}
+  if(phi>=Math.PI/2-dl){x.save();x.beginPath();x.rect(xh,-big,big,2*big);x.clip();drawRings(x,pw,ph,R,1);x.restore()}}
+function curl(x,S,lf){
+  const{pw,ph,d}=S,{front,back,f}=lf,R=RF*pw,Lp=pw-R,n=Math.max(140,Math.min(360,Math.round(pw/2))),LG=.45,sm=t=>t*t*(3-2*t),w=Math.sin(f*Math.PI);
+  const th=new Float32Array(n+1),X=new Float32Array(n+1),Z=new Float32Array(n+1),sx=new Float32Array(n+1),kz=new Float32Array(n+1);
+  const ds=Lp/n,bl=i=>{const t=Math.max(0,1-i*ds/(9*R));return t*t*(3-2*t)};
+  for(let i=0;i<=n;i++){const b=bl(i);th[i]=-Math.PI*(b*f+(1-b)*sm(Math.min(1,Math.max(0,f*(1+LG)-LG*i/n))))}
+  for(let i=0;i<n;i++){const a=(th[i]+th[i+1])/2;X[i+1]=X[i]+Math.cos(a)*ds;Z[i+1]=Z[i]-Math.sin(a)*ds}
+  /* 鐵圈：紙的起點（孔）沿著圓弧繞過鐵圈，而不是在一條硬折線上轉動 */
+  const Hx=pw+R*Math.cos(Math.PI*f),Hz=R*Math.sin(Math.PI*f);
+  const lift=.05*pw*w,ox=pw*1.3,oy=ph*.45;
+  for(let i=0;i<=n;i++){const z=Z[i]+lift*(i/n)+Hz,k=d/Math.max(d*.2,d-z);kz[i]=k;sx[i]=ox+(Hx+X[i]-ox)*k}
+  if(w>.01){const ex=Hx+X[n],g=x.createLinearGradient(Hx,0,ex,0);g.addColorStop(0,`rgba(0,0,0,${(.4*w).toFixed(3)})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(Math.min(Hx,ex),0,Math.abs(ex-Hx),ph)}
+  const ord=Array.from({length:n},(_,j)=>j).sort((a,b)=>(Z[a]+Z[a+1])-(Z[b]+Z[b+1]));
+  const SW=front.width,SH=front.height,cw=SW/n;
+  for(const j of ord){
+    const a=(th[j]+th[j+1])/2,fr=Math.cos(a)>=0,x0=sx[j],x1=sx[j+1],dw=Math.abs(x1-x0);if(dw<.02)continue;
+    const kk=(kz[j]+kz[j+1])/2,top=oy*(1-kk),hh=ph*kk,img=fr?front:back,u=fr?j*cw:SW-(j+1)*cw,lx=Math.min(x0,x1)-.7;
+    x.drawImage(img,u,0,cw,SH,lx,top,dw+1.4,hh);
+    const sa=Math.pow(Math.abs(Math.sin(a)),1.4),cq=Math.min(.04,Math.abs(th[j+1]-th[j])*n*.006),al=(fr?.28*sa:.2*sa+.05)+cq;
+    if(al>.004){x.fillStyle=`rgba(0,0,0,${al.toFixed(3)})`;x.fillRect(lx,top,dw+1.4,hh)}}
+}
+function paint(){
+  if(!stg)return;const{cv,x,pw,ph,my,mx}=stg,R=RF*pw,Lp=pw-R;
+  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(1,0,0,1,mx,my);
+  let right=null,left=null,lf=null,shade=0;
+  if(!opened){right=L.length?imgs[idx]:emptySrc();lf={front:coverSrc(L.length),back:backSrc(true),f:coverF};shade=.5*(1-coverF)}
+  else if(turn&&turn.dir==1){const f=turn.p;shade=.5*(1-f);right=imgs[idx+1];lf={front:imgs[idx],back:backSrc(false),f};left=idx>0?backSrc(false):backSrc(true)}
+  else if(turn){const f=1-turn.p;shade=.5*(1-f);right=imgs[idx];lf={front:imgs[idx-1],back:backSrc(false),f};left=idx-1>0?backSrc(false):backSrc(true)}
+  else{right=L.length?imgs[idx]:emptySrc();left=idx>0?backSrc(false):backSrc(true)}
+  if(left||lf)drawGutter(x,pw,ph,R);
+  if(left)x.drawImage(holed(left,'R'),0,0,Lp,ph);
+  if(right)x.drawImage(holed(right,'L'),pw+R,0,Lp,ph);
+  if(shade>0){x.fillStyle=`rgba(0,0,0,${shade.toFixed(3)})`;x.fillRect(pw+R,0,Lp,ph)}
+  let g=x.createLinearGradient(pw+R,0,pw+R+pw*.05,0);g.addColorStop(0,'rgba(0,0,0,.3)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(pw+R,0,pw*.05,ph);
+  if(left){g=x.createLinearGradient(pw-R,0,pw-R-pw*.05,0);g.addColorStop(0,'rgba(0,0,0,.3)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(pw-R-pw*.05,0,pw*.05,ph)}
+  if(lf&&lf.front)curl(x,stg,{front:holed(lf.front,'L'),back:holed(lf.back,'R'),f:lf.f});
+  if(left||lf)ringsPass(x,pw,ph,R,lf)}
+async function build(coverOpen=false){
+  const tok=++buildTok;busy=true;L=sorted();await assetsReady;if(document.fonts)await document.fonts.ready;
+  const W=book.clientWidth||320,m={};
+  if(L.length){idx=Math.min(idx,L.length-1);for(let i=Math.max(0,idx-1);i<=Math.min(L.length-1,idx+1);i++){const s=mk(900,675);await drawCard(s,L[i]);stamp(s,i);m[i]=s}}
+  if(tok!==buildTok)return;
+  book.innerHTML='';camSet(0);imgs=m;turn=null;coverF=coverOpen?1:0;stg=makeStage(W);book.appendChild(stg.cv);
+  if(!opened&&!coverOpen){const t=document.createElement('div');t.className='tip';t.textContent='輕觸封面，翻開冊子 ›';book.appendChild(t)}
+  paint();info();dock();$('#toCover').hidden=!opened;busy=false;hiEl=null;hiFor=-1;if(zs>1.05)showHi();
+}
+function info(){const n=L.length,on=opened&&n;$('#info').textContent=on?`${idx+1} / ${n}　·　雙指放大、雙擊放大／還原；用下方按鈕或左右滑動翻頁`:'';
+  $('#pager').hidden=!on;if(on){$('#pPrev').textContent=idx<=0?'‹ 回封面':'‹ 上一頁';$('#pNext').disabled=idx>=n-1;$('#pNum').textContent=`${idx+1} / ${n}`}}
+function setP(dir,p){turn={dir,p};paint()}
+function setCover(p){coverF=p;camSet(p);const t=book.querySelector('.tip');if(t&&p>.02)t.style.display='none';paint()}
+/* Firebase 模式：打開小冊子才讀一次資料（不是一進網站就讀），3 分鐘內重複使用，省讀取額度 */
+function loadCards(){
+  if(loadP)return loadP;busy=true;stg=null;book.innerHTML='<div class="empty">小冊子載入中…</div>';
+  loadP=(async()=>{await dbReady;
+    try{const s=await db.collection('cards').orderBy('createdAt','desc').limit(window.MAX_CARDS||100).get();cards=s.docs.map(d=>({...d.data(),_id:d.id}));loadedAt=Date.now();DIAG.loadMsg='成功，讀到 '+cards.length+' 份'}
+    catch(e){busy=false;loadP=null;DIAG.loadMsg='失敗：'+errTxt(e);if(!$('#vBook').hidden)book.innerHTML='<div class="empty">載入失敗（'+esc(errTxt(e).split(' ')[0]||'網路')+'）<br>請檢查網路後重新進入小冊子</div>';return}
+    loadP=null;busy=false;count()})();return loadP}
+const stepP=(dir,p)=>opened?setP(dir,p):setCover(p);
+function anim(fn,p0,to,done,dur=1300,er=ease){busy=true;const t0=performance.now(),D=dur*Math.max(.4,Math.abs(to-p0));(function fr(t){const k=Math.min(1,(t-t0)/D);fn(p0+(to-p0)*er(k));if(k<1)requestAnimationFrame(fr);else if(done)done()})(t0)}
+/* 開封面：封面翻開 + 鏡頭拉遠成雙頁攤開 → 停一下 → 放大到單頁。之後每頁只做單純翻頁。 */
+async function closeBook(){if(busy||!opened)return;resetZoom();opened=false;await build(true);busy=true;anim(z=>camSet(z),0,1,()=>setTimeout(()=>anim(setCover,1,0,()=>build(),1800),350),1100)}
+$('#toCover').onclick=closeBook;
+function openBook(p0=0){if(busy&&p0===0)return;anim(setCover,p0,1,()=>setTimeout(()=>anim(z=>camSet(1-z),0,1,()=>{opened=true;build()},1300),700),1900)}
+function flip(dir){if(busy)return;resetZoom();if(!opened){if(dir==1)openBook();return}if(dir==-1&&idx<=0){closeBook();return}if(!L.length||(dir==1&&idx>=L.length-1))return;anim(p=>setP(dir,p),0,1,()=>{idx+=dir;build()},1600,slowLift(dir))}
+/* ===== 放大／縮小（雙指）與防誤觸 =====
+   翻頁只靠：下方「上一頁／下一頁」按鈕、鍵盤、或在「未放大」時橫向滑動。點一下頁面不會翻頁。
+   放大後：單指＝拖動畫面，不會翻頁；雙擊＝放大／還原；翻頁時自動還原大小。 */
+const zw=$('#zwrap'),zm=$('#zm'),ptrs=new Map();
+let zs=1,zx=0,zy=0,pin=null,pan=null,lastTap=null,hiEl=null,hiFor=-1;
+function applyZ(){zm.style.transform=`translate(${zx.toFixed(1)}px,${zy.toFixed(1)}px) scale(${zs.toFixed(3)})`;zw.classList.toggle('zoomed',zs>1.001);$('#zReset').hidden=!(zs>1.001)}
+function clampZ(){const r=zw.getBoundingClientRect();zx=Math.min(0,Math.max(r.width*(1-zs),zx));zy=Math.min(0,Math.max(r.height*(1-zs),zy))}
+function resetZoom(){zs=1;zx=zy=0;pin=pan=null;ptrs.clear();removeHi();applyZ()}
+function removeHi(){if(hiEl){hiEl.remove();hiEl=null}hiFor=-1}
+async function showHi(){ /* 放大後改用高解析度的目前這頁，字才清楚 */
+  if(zs<=1.05||!opened||busy||!L[idx]||(hiEl&&hiFor===idx))return;const i=idx,c=mk(1800,1350);await drawCard(c,L[i]);stamp(c,i);
+  if(zs<=1.05||i!==idx||!opened)return;removeHi();c.style.cssText='position:absolute;left:4.712%;top:0;width:95.288%;height:100%;pointer-events:none;z-index:6';book.appendChild(c);hiEl=c;hiFor=i}
+function zoomAt(ns,cx,cy){ns=Math.min(4,Math.max(1,ns));const px=(cx-zx)/zs,py=(cy-zy)/zs;zs=ns;zx=cx-px*zs;zy=cy-py*zs;
+  if(zs<1.02){resetZoom();return}clampZ();applyZ();showHi()}
+const rel=(x,y)=>{const r=zw.getBoundingClientRect();return[x-r.left,y-r.top]};
+function tapZoom(e){if(!opened||!L.length)return;const t=performance.now();
+  if(lastTap&&t-lastTap.t<320&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<30){lastTap=null;if(zs>1.02)resetZoom();else{const[cx,cy]=rel(e.clientX,e.clientY);zoomAt(2.5,cx,cy)}}
+  else lastTap={t,x:e.clientX,y:e.clientY}}
+const two=()=>{const a=[...ptrs.values()];return{d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1,x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2}};
+zw.addEventListener('pointerdown',e=>{if(busy||!opened||!L.length)return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===2){ /* 第二根手指落下：取消任何進行中的翻頁拖曳，進入縮放 */
+    if(drag&&drag.dir){const d=drag;drag=null;anim(p=>stepP(d.dir,p),d.p,0,build)}else drag=null;
+    const t=two(),[cx,cy]=rel(t.x,t.y);pin={d0:t.d,s0:zs,px:(cx-zx)/zs,py:(cy-zy)/zs};pan=null;
+    try{book.setPointerCapture(e.pointerId)}catch(_){}e.stopPropagation();return}
+  if(ptrs.size>2){e.stopPropagation();return}
+  if(zs>1.02){pan={x:e.clientX,y:e.clientY,zx,zy,moved:false};drag=null;try{book.setPointerCapture(e.pointerId)}catch(_){}e.stopPropagation()}
+},true);
+zw.addEventListener('pointermove',e=>{if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pin&&ptrs.size>=2){const t=two(),[cx,cy]=rel(t.x,t.y);zs=Math.min(4,Math.max(1,pin.s0*t.d/pin.d0));zx=cx-pin.px*zs;zy=cy-pin.py*zs;clampZ();applyZ();e.stopPropagation();return}
+  if(pan){const dx=e.clientX-pan.x,dy=e.clientY-pan.y;if(Math.hypot(dx,dy)>6)pan.moved=true;zx=pan.zx+dx;zy=pan.zy+dy;clampZ();applyZ();e.stopPropagation()}
+},true);
+const zEnd=e=>{const had=ptrs.delete(e.pointerId);
+  if(pin){if(ptrs.size<2){pin=null;if(zs<1.02)resetZoom();else showHi()}e.stopPropagation();return}
+  if(pan){const p=pan;pan=null;if(!p.moved&&e.type==='pointerup')tapZoom(e);e.stopPropagation()}};
+zw.addEventListener('pointerup',zEnd,true);zw.addEventListener('pointercancel',zEnd,true);
+zw.addEventListener('wheel',e=>{if(!opened||!(e.ctrlKey||zs>1.02))return;e.preventDefault();const[cx,cy]=rel(e.clientX,e.clientY);zoomAt(zs*Math.exp(-e.deltaY*.01),cx,cy)},{passive:false});
+$('#toMine').onclick=()=>go('fill');$('#zReset').onclick=resetZoom;$('#pPrev').onclick=()=>flip(-1);$('#pNext').onclick=()=>flip(1);
+book.addEventListener('pointerdown',e=>{if(busy)return;drag={x:e.clientX,t:performance.now(),dir:0,p:0,w:book.getBoundingClientRect().width};book.setPointerCapture(e.pointerId)});
+book.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;
+  if(!drag.dir){if(Math.abs(dx)<8)return;const d=dx<0?1:-1;if(opened&&d==-1&&idx<=0){drag=null;closeBook();return}if((!opened&&d==-1)||(opened&&(!L.length||(d==1&&idx>=L.length-1)))){drag=null;return}drag.dir=d;drag.x=e.clientX;return}
+  drag.p=Math.min(1,Math.max(0,(drag.dir==1?-dx:dx)/(drag.w*.8)));stepP(drag.dir,drag.p)});
+const endDrag=e=>{if(!drag)return;const d=drag;drag=null;
+  if(!d.dir){if(!opened){openBook();return}tapZoom(e);return}
+  const fast=(performance.now()-d.t)<260&&d.p>.1;
+  if(d.p>.3||fast){if(!opened)openBook(d.p);else anim(p=>setP(d.dir,p),d.p,1,()=>{idx+=d.dir;build()},1600,slowLift(d.dir))}else anim(p=>stepP(d.dir,p),d.p,0,build)};
+book.addEventListener('pointerup',endDrag);book.addEventListener('pointercancel',endDrag);
+document.addEventListener('keydown',e=>{if($('#vBook').hidden)return;if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1)});
+addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(!$('#vBook').hidden&&!busy&&!drag)build()},250)});
+let dockFor=-1;
+function dock(){
+  const d=$('#dock'),c=L[idx];d.innerHTML='';if(!opened||!c||(!c.voiceId&&!c.songUrl)){d.hidden=true;return}d.hidden=false;
+  const tok=++dockFor;
+  if(c.voiceId){const p=document.createElement('p');p.className='lbl';p.textContent='🔊 喜歡的聲音：'+(c.sound||'');d.appendChild(p);const a=document.createElement('audio');a.controls=true;d.appendChild(a);
+    if(c.voiceLocal)a.src=c.voiceLocal;else if(db)db.doc('voices/'+c.voiceId).get().then(s=>{if(tok===dockFor&&s.exists)a.src=s.data().data}).catch(()=>{})}
+  if(c.songUrl){const p=document.createElement('p');p.className='lbl';p.style.marginTop=c.voiceId?'14px':'0';p.textContent='♪ 推薦歌曲：'+(c.song||'');d.appendChild(p);
+    {const a=document.createElement('a');a.textContent='▶ 開啟連結聆聽';a.className='btn sm';a.style.cssText='display:inline-block;text-decoration:none;color:#b5c6ff';if(/^https:\/\//.test(c.songUrl)){a.href=c.songUrl;a.target='_blank';a.rel='noopener noreferrer'}d.appendChild(a)}}
+}
+function go(v){
+  resetZoom();
+  document.body.classList.toggle('wide',v==='book');
+  $('#vFill').hidden=v!=='fill';$('#vBook').hidden=v!=='book';
+  $('#tFill').classList.toggle('on',v==='fill');$('#tBook').classList.toggle('on',v==='book');
+  if(v==='book'){opened=false;idx=0;if(FB&&(!loadedAt||Date.now()-loadedAt>180000))loadCards();else build()}else if(step<0||!V.innerHTML)intro();
+  if(v==='fill'&&mineDone){mineDone=false;padDirty=false;intro()}
+}
+let mineDone=false;
+$('#tFill').onclick=()=>go('fill');$('#tBook').onclick=()=>go('book');
+intro();
+/* ===== BACKEND ADAPTER =====
+   資料層介面（與 Firestore compat API 形狀相同）：
+   db.collection(name).add(obj) -> Promise<{id}>
+   db.collection(name).onSnapshot(cb) ; cb({docs:[{id,data:()=>obj}]})
+   db.collection(name).orderBy().limit().get() ; db.doc('voices/ID').get()
+   接法：
+   1) 有 firebase-config.js（window.FIREBASE_CONFIG）→ 自動載入 Firebase 並使用 Firestore（共用小冊子）。管理功能不在此頁，見 admin.html。
+   2) 沒有設定 → localStorage 單機模式（只存在該裝置，用來試玩）。 */
+function makeLocalDB(){
+  const K=n=>'rm:'+n,rd=n=>{try{return JSON.parse(localStorage.getItem(K(n))||'{}')}catch(e){return{}}},wr=(n,o)=>localStorage.setItem(K(n),JSON.stringify(o)),subs={};
+  const snap=n=>({docs:Object.entries(rd(n)).map(([id,o])=>({id,data:()=>o}))});
+  const emit=n=>(subs[n]||[]).forEach(cb=>cb(snap(n)));
+  addEventListener('storage',e=>{if(e.key&&e.key.startsWith('rm:'))emit(e.key.slice(3))});
+  return{collection:n=>({
+    async add(o){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),all=rd(n);all[id]=o;wr(n,all);emit(n);return{id}},
+    onSnapshot(cb){(subs[n]=subs[n]||[]).push(cb);cb(snap(n))}}),
+    doc:p=>{const[n,id]=p.split('/');return{
+      async get(){const o=rd(n)[id];return{exists:!!o,id,data:()=>o}},
+      async set(o){const all=rd(n);all[id]=o;wr(n,all);emit(n)},
+      async delete(){const all=rd(n);delete all[id];wr(n,all);emit(n)}}}};
+}
+async function initFirebase(){
+  const c=window.FIREBASE_CONFIG;if(!c||!c.apiKey)return null;
+  const load=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s)});
+  const v='10.12.2';for(const n of['app','auth','firestore']){try{await load(`https://www.gstatic.com/firebasejs/${v}/firebase-${n}-compat.js`)}catch(e){DIAG.initErr='無法載入 Firebase 程式庫（'+n+'）。可能是網路不穩、廣告攔截，或學校／公司網路擋住 gstatic.com。';throw e}}
+  firebase.initializeApp(c);const au=firebase.auth();
+  await new Promise(r=>{const u=au.onAuthStateChanged(x=>{u();r(x)})});
+  if(!au.currentUser){try{await au.signInAnonymously()}catch(e){console.warn('匿名登入失敗',e);DIAG.authErr=errTxt(e)}}
+  ME=au.currentUser?au.currentUser.uid:null;DIAG.uid=ME||'';return firebase.firestore();
+}
+async function getDB(){
+  if(window.__DB__)return window.__DB__;
+  try{const f=await initFirebase();if(f){DIAG.mode='firebase';return f}}catch(e){DIAG.initErr=DIAG.initErr||errTxt(e);console.warn('Firebase 初始化失敗，改用單機模式',e)}
+  try{if(window.claude)return await claude.use('db')}catch(e){}
+  try{localStorage.setItem('rm:t','1');localStorage.removeItem('rm:t');return makeLocalDB()}catch(e){return null}
+}
+const dbReady=(async()=>{db=await getDB();if(!FB&&!ME)ME=devId();if(!DIAG.mode)DIAG.mode=window.claude?'claude':'local';DIAG.uid=ME||DIAG.uid;if(FB&&DIAG.mode!=='firebase')showWarn();
+  if(!db||FB)return; /* Firebase：等使用者打開小冊子才讀取（見 loadCards） */
+  db.collection('cards').onSnapshot(s=>{cards=s.docs.map(d=>({...d.data(),_id:d.id}));count()},()=>{});
+})();
+
+/* ===== 連線診斷：網址後面加 #diag 就會顯示；單機模式時底部也會有紅色警示 ===== */
+function showWarn(){if($('#warnbar'))return;const w=document.createElement('div');w.id='warnbar';w.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:50;background:#7a1f2b;color:#fff;font-size:13px;line-height:1.5;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));text-align:center';w.textContent='⚠ 目前是單機模式，沒有連上 Firebase，別人看不到你的檔案。管理者請在網址後面加上 #diag 查看原因。';document.body.appendChild(w)}
+async function showDiag(){
+  let p=$('#diagp');if(!p){p=document.createElement('div');p.id='diagp';p.style.cssText='position:fixed;inset:0;z-index:60;background:#050818f2;color:#e9eefc;overflow:auto;padding:16px;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all';document.body.appendChild(p)}
+  p.textContent='檢查中…';await dbReady;
+  const cfg=window.FIREBASE_CONFIG,L2=[],M={firebase:'Firebase（共用資料庫）✅',local:'單機（只存在這支手機，別人看不到）❌',claude:'Claude 預覽',custom:'自訂'};
+  L2.push('【連線診斷】'+new Date().toLocaleString('zh-TW'));
+  L2.push('網址：'+location.origin+location.pathname);
+  L2.push('模式：'+(M[DIAG.mode]||DIAG.mode));
+  L2.push('Firebase 設定：'+(cfg&&cfg.apiKey?'已填（projectId = '+cfg.projectId+'）':'未填（firebase-config.js 還是 null，或瀏覽器抓到舊檔 → 請強制重新整理）'));
+  if(DIAG.initErr)L2.push('初始化錯誤：'+DIAG.initErr);
+  L2.push('匿名登入：'+((DIAG.mode==='firebase'&&DIAG.uid)?'成功，uid = '+DIAG.uid.slice(0,8)+'…':!FB?'—（沒有設定 Firebase，單機模式不使用）':(FB?(DIAG.initErr?'（因為上面的初始化錯誤，沒有進行）':'失敗 '+(DIAG.authErr||'（沒有錯誤訊息）')+'\n  → 請到 Firebase 主控台 Authentication → Sign-in method 啟用「匿名」'):'—')));
+  if(DIAG.mode==='firebase'&&db){try{const s=await db.collection('cards').limit(100).get();L2.push('讀取 cards：成功，目前讀到 '+(s.size!==undefined?s.size:s.docs.length)+' 份')}catch(e){const c=errTxt(e);L2.push('讀取 cards：失敗 '+c+'\n  → '+(/permission/.test(c)?'規則沒有發布或不允許讀取（Firestore → 規則 → 貼上 firestore.rules → 發布）':/unavailable|network/.test(c)?'網路問題，或網路擋住 Firebase':/not-found|failed-precondition/.test(c)?'還沒建立 Firestore 資料庫（Firestore Database → 建立資料庫）':'請把這段訊息給協助的人'))}}
+  if(DIAG.loadMsg)L2.push('小冊子載入：'+DIAG.loadMsg);
+  if(DIAG.writeErr)L2.push('最近一次送出錯誤：'+DIAG.writeErr);
+  L2.push('這支手機的檔案：'+(mine&&mine.everSubmitted?'已送出過'+(mine.synced?'（已同步）':'（有未同步的修改）'):'尚未送出'));
+  L2.push('瀏覽器：'+navigator.userAgent.slice(0,110));
+  p.textContent=L2.join('\n')+'\n\n';
+  const b=document.createElement('button');b.textContent='關閉';b.style.cssText='font:inherit;padding:8px 18px;margin-right:10px';b.onclick=()=>{p.remove();history.replaceState(null,'',location.pathname+location.search)};
+  const r=document.createElement('button');r.textContent='重新檢查';r.style.cssText='font:inherit;padding:8px 18px';r.onclick=()=>showDiag();p.append(b,r)}
+function routeDiag(){if(location.hash==='#diag')showDiag();else{const p=$('#diagp');if(p)p.remove()}}
+addEventListener('hashchange',routeDiag);routeDiag();
+</script>
+</body>
+</html>
