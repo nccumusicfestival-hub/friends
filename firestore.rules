@@ -1,0 +1,84 @@
+rules_version = '2';
+// 雨山麻吉小檔案 — Firestore 安全規則（資安審查後版本）
+// 原則：
+//  - 任何人可「讀單一文件」；列出集合一次最多 100 筆（禁止無上限整表讀取）；音檔不能列出。
+//  - 每支手機（Firebase「匿名登入」身分）只能新增／修改「文件 ID 等於自己 UID」的那一份檔案。
+//  - 每人最多修改 2 次（rev 欄位由規則強制）；createdAt 必填、不可改，且新增時必須接近伺服器時間。
+//  - 圖片、音檔只能是 data URI；歌曲連結只能是指定平台的 https 網址。
+//  - 刪除：只有管理員（Email/密碼登入，UID 填在下面）可刪卡片、音檔，並寫入 bans 封鎖名單；被封鎖的 UID 不能再新增／修改。
+//  - 音檔必須和卡片「同一批次寫入」，且 rev 與卡片相同（前端用 batch 寫入）。
+// ⚠ 不要用「前端寫死密碼」當管理員驗證；管理頁 admin.html 用 Firebase Auth 登入。
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin(){ return request.auth != null && request.auth.uid in ['請換成管理員的 UID']; }
+    function isOwner(id){ return request.auth != null && request.auth.uid == id; }
+    function okStr(v, n){ return v is string && v.size() <= n; }
+    function okImg(v){ return v is string && (v == '' || (v.size() <= 120000 && v.matches('^data:image/(jpeg|png|webp);base64,.*'))); }
+    function okAudio(v){ return v is string && (v == '' || (v.size() <= 190000 && v.matches('^data:audio/.*'))); }
+    // 要和 index.html 的 SONG_OK 一致
+    function okSong(v){ return v == null || (v is string && v.size() <= 300 &&
+      v.matches('^https://(www\\.|m\\.|open\\.|music\\.|on\\.|play\\.)?(youtube\\.com|youtu\\.be|spotify\\.com|spotify\\.link|music\\.apple\\.com|kkbox\\.com|kkbox\\.fm|soundcloud\\.com)/.*')); }
+    function okTime(d){ return d.createdAt is int
+      && d.createdAt > request.time.toMillis() - 600000
+      && d.createdAt < request.time.toMillis() + 600000; }
+    // 欄位字元上限＝前端上限的約 2 倍（英數字較窄）加一點餘裕；前端 wlen() 才是排版用的實際限制。
+    function validCard(d){
+      return d.keys().hasOnly(
+          ['nick','age','ig','bio','food','color','subject','animal','band','movie',
+           'kid','now','grown','say','sound','song','songUrl','portrait','voiceId','createdAt','rev'])
+        && d.keys().hasAll(['createdAt'])
+        && okStr(d.get('nick',''),24)
+        && okStr(d.get('age',''),12)
+        && okStr(d.get('ig',''),46)
+        && okStr(d.get('bio',''),11)
+        && okStr(d.get('food',''),14)
+        && okStr(d.get('color',''),14)
+        && okStr(d.get('subject',''),14)
+        && okStr(d.get('animal',''),14)
+        && okStr(d.get('band',''),14)
+        && okStr(d.get('movie',''),14)
+        && okStr(d.get('kid',''),44)
+        && okStr(d.get('now',''),44)
+        && okStr(d.get('grown',''),44)
+        && okStr(d.get('say',''),44)
+        && okStr(d.get('sound',''),28)
+        && okStr(d.get('song',''),24)
+        && okSong(d.get('songUrl',null))
+        && okImg(d.get('portrait',''))
+        && (!('voiceId' in d) || d.voiceId == request.auth.uid)
+        && d.get('rev',0) is int && d.get('rev',0) >= 0 && d.get('rev',0) <= 2;
+    }
+
+    // 封鎖名單：只有管理員能讀寫；被封鎖的 UID 不能再寫入卡片
+    match /bans/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // rev：第一次送出 = 0，之後每修改一次 +1，最多 2（要和 index.html 的 MAX_EDITS 一致）。
+    match /cards/{id} {
+      allow get: if true;
+      allow list: if request.query.limit <= 100;
+      allow create: if isOwner(id) && validCard(request.resource.data)
+        && request.resource.data.get('rev',0) == 0
+        && okTime(request.resource.data)
+        && !exists(/databases/$(database)/documents/bans/$(id));
+      allow update: if isOwner(id) && validCard(request.resource.data)
+        && request.resource.data.get('rev',0) == resource.data.get('rev',0) + 1
+        && request.resource.data.createdAt == resource.data.createdAt
+        && !exists(/databases/$(database)/documents/bans/$(id));
+      allow delete: if isAdmin();
+    }
+
+    match /voices/{id} {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isOwner(id)
+        && request.resource.data.keys().hasOnly(['data','rev'])
+        && okAudio(request.resource.data.data)
+        && request.resource.data.rev == getAfter(/databases/$(database)/documents/cards/$(id)).data.get('rev',0)
+        && (resource == null || request.resource.data.rev > resource.data.get('rev',-1))
+        && !exists(/databases/$(database)/documents/bans/$(id));
+      allow delete: if isAdmin();
+    }
+  }
+}
