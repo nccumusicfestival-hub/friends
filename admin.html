@@ -41,7 +41,7 @@ h1{font-size:20px;margin:6px 0 14px}
       <span id="total" class="hint" style="margin:0"></span>
       <span><button class="btn sm" id="refresh">重新整理</button> <button class="btn sm" id="out">登出</button></span>
     </div>
-    <div class="hint">按「刪除並封鎖」會永久移除該份檔案與音檔，並把這位使用者加入封鎖名單（他之後無法重新送出），需再按一次確認。誤刪請到最下方「封鎖名單」解除。每次只讀取 50 份以節省免費額度。</div>
+    <div class="hint">按「僅刪除」只移除該份檔案與音檔（對方之後可重新送出）；按「刪除並封鎖」會永久移除該份檔案與音檔，並把這位使用者加入封鎖名單（他之後無法重新送出），需再按一次確認。誤刪請到最下方「封鎖名單」解除。每次只讀取 50 份以節省免費額度。</div>
     <div id="list"></div>
     <p style="text-align:center"><button class="btn" id="more" hidden>載入更多</button></p>
     <hr style="border:0;border-top:1px solid #2a3568;margin:26px 0 8px">
@@ -122,7 +122,19 @@ async function row(c){
       el.remove();shown--;$('#total').textContent=`已載入 ${shown} 份`;
     }catch(e){del.disabled=false;del.textContent='刪除並封鎖';sm.textContent='刪除失敗：沒有管理權限（請確認規則裡的 UID）或網路問題'}
   };
-  el.append(cv,info,del);return el;
+  const only=document.createElement('button');only.className='btn sm';only.textContent='僅刪除';let ar2=0;
+  only.onclick=async()=>{
+    if(!ar2){ar2=1;only.textContent='確定僅刪除？';setTimeout(()=>{ar2=0;only.textContent='僅刪除'},3500);return}
+    only.disabled=true;del.disabled=true;
+    try{
+      const bt=db.batch();
+      bt.delete(db.doc('cards/'+c._id));
+      if(c.voiceId&&c.voiceId!=='local')bt.delete(db.doc('voices/'+c.voiceId));
+      await bt.commit();
+      el.remove();shown--;$('#total').textContent=`已載入 ${shown} 份`;
+    }catch(e){only.disabled=false;del.disabled=false;only.textContent='僅刪除';sm.textContent='刪除失敗：沒有管理權限（請確認規則裡的 UID）或網路問題'}
+  };
+  el.append(cv,info,only,del);return el;
 }
 $('#banload').onclick=loadBans;
 async function loadBans(){
