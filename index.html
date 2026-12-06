@@ -226,9 +226,9 @@ addEventListener('resize',()=>requestAnimationFrame(fitAll));addEventListener('o
 let __touched=0;addEventListener('touchstart',()=>{__touched=Date.now()},{passive:true});
 function topNow(){const t0=Date.now();try{scrollTo(0,0)}catch(e){}[60,200,450,800].forEach(d=>setTimeout(()=>{if(__touched<t0&&scrollY>0)scrollTo(0,0)},d))}
 const html=h=>{V.innerHTML=h;try{scrollTo(0,0)}catch(e){}requestAnimationFrame(()=>{fitAll();try{scrollTo(0,0)}catch(e){}})};
-function rstHTML(){return(FB||!window.__PREVIEW)?'':'<div class="hint" style="margin-top:18px"><button class="btn sm" id="rst" style="flex:none;font-size:13px;padding:9px 14px">🔄 重新開始測試（預覽版專用）</button></div>'}
+function rstHTML(){if(FB&&mine&&!mine.everSubmitted)return '<div class="hint" style="margin-top:18px"><button class="btn sm" id="rst" style="flex:none;font-size:13px;padding:9px 14px">🗑 清除這支手機上的草稿，從頭開始</button></div>';return(FB||!window.__PREVIEW)?'':'<div class="hint" style="margin-top:18px"><button class="btn sm" id="rst" style="flex:none;font-size:13px;padding:9px 14px">🔄 重新開始測試（預覽版專用）</button></div>'}
 function sfxStamp(){setTimeout(()=>{if(document.querySelector('.stp.drop'))SFX.stamp()},640)}
-function bindRst(){const b=$('#rst');if(!b)return;b.onclick=async()=>{b.disabled=true;b.textContent='清除中…';try{if(db&&ME)await withTimeout(db.doc('cards/'+ME).delete(),6000)}catch(e){}try{localStorage.removeItem(MK);localStorage.removeItem(DK)}catch(e){}location.reload()}}
+function bindRst(){const b=$('#rst');if(!b)return;b.onclick=async()=>{b.disabled=true;b.textContent='清除中…';try{if(db&&ME&&!FB)await withTimeout(db.doc('cards/'+ME).delete(),6000)}catch(e){}try{localStorage.removeItem(MK);localStorage.removeItem(DK)}catch(e){}location.reload()}}
 function intro(force){step=-1;inWizard=false;if(mine&&!force){data={...mine.data};return mineScreen()}html(`<div class="neu"><img class="hero" src="${A.frame}" alt=""><span class="chip">雨山祭</span><h2>來做一張你的麻吉小檔案！</h2><p>依序回答幾個小問題，最後會生成一張完整的檔案圖，並放進可以翻頁的小冊子。</p><div class="tip2">💡 <b>小提醒：</b><br>一個人只能填寫一次、修改 ${MAX_EDITS} 次！</div><div class="warn"><b>⚠️ 公開閱覽提醒：</b><br>小冊子開放大眾翻閱，內容也可能被拍攝並上傳到網路。請只填寫願意公開分享的資訊，避免提供個人隱私或敏感內容。</div></div>${rstHTML()}<div class="bar"><button class="btn go" id="go">開始填寫</button></div>`);if(mine){const lf=editsLeft(),used=mine.everSubmitted&&lf<=0;$('#go').textContent=used?'修改次數已用完':'從頭修改整份檔案';$('#go').disabled=used;$('#go').onclick=()=>{clearDraft();data={...mine.data};editing=true;show(0)}}else $('#go').onclick=()=>{clearDraft();show(0)};bindDraft();bindRst()}
 const esc=s=>(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 function qHTML(s){
@@ -377,7 +377,7 @@ async function submit(){
   if(pendSub){msg('上一次的送出還在處理中（可能是網路不穩），請稍候。');return}
   if(b.disabled)return;b.disabled=true;
   const dataSnap={...data};
-  const created=(mine&&mine.createdAt)||Date.now(),rec2={...data,createdAt:created};delete rec2.voice;delete rec2.voiceId;delete rec2.voiceLocal;if(!rec2.songUrl||!songOk(rec2.songUrl))delete rec2.songUrl;
+  const created=(mine&&mine.everSubmitted&&mine.createdAt)||Date.now(),rec2={...data,createdAt:created};delete rec2.voice;delete rec2.voiceId;delete rec2.voiceLocal;if(!rec2.songUrl||!songOk(rec2.songUrl))delete rec2.songUrl;
   const done=(late)=>{
     if(FB&&loadedAt){const o={...rec2,_id:ME},k=cards.findIndex(c=>c._id===ME);if(k>=0)cards[k]=o;else cards.push(o)}
     mine={...mine,id:ME||'local',data:{...dataSnap},createdAt:rec2.createdAt,rev:rec2.rev,everSubmitted:true,synced:true,edited:false,saved:true,hadVoice:!!dataSnap.voice};saveMine();
@@ -389,7 +389,7 @@ async function submit(){
     if(db&&!ME){b.disabled=false;msg('無法建立這支手機的身分，請稍後再試（管理者請確認 Firebase 已啟用「匿名」登入）。');return}
     if(FB&&navigator.onLine===false){b.disabled=false;msg('目前沒有網路，請連上網路後再按一次。');return}
     if(db){
-      try{const ex=await withTimeout(db.doc('cards/'+ME).get(),8000);if(ex.exists){const d0=ex.data()||{};rec2.rev=(d0.rev||0)+1;if(d0.createdAt)rec2.createdAt=d0.createdAt}else rec2.rev=0}catch(e){}
+      try{const ex=await withTimeout(db.doc('cards/'+ME).get(),8000);if(ex.exists){const d0=ex.data()||{};rec2.rev=(d0.rev||0)+1;if(d0.createdAt)rec2.createdAt=d0.createdAt}else{rec2.rev=0;rec2.createdAt=Date.now()}}catch(e){}
       if(rec2.rev>MAX_EDITS){b.disabled=false;mine={...mine,rev:MAX_EDITS,everSubmitted:true};saveMine();msg('修改次數已用完，無法再更新。');return}
       const ops=[];
       if(dataSnap.voice){ops.push({p:'voices/'+ME,d:{data:dataSnap.voice,rev:rec2.rev}});rec2.voiceId=ME}
@@ -701,7 +701,7 @@ async function getDB(){
   try{if(window.claude)return await claude.use('db')}catch(e){}
   try{localStorage.setItem('rm:t','1');localStorage.removeItem('rm:t');return makeLocalDB()}catch(e){return null}
 }
-async function chkOwn(){if(!FB||!ME||!mine||!mine.everSubmitted||!db)return;try{const m=await db.doc('cards/'+ME).get({source:'server'});if(!m.exists){mine={...mine,everSubmitted:false,synced:false,rev:0,edited:false,saved:false};saveMine();DIAG.reset='檔案已被管理員移除，已回到可重新填寫';try{if(!inWizard&&!$('#vFill').hidden)mineScreen()}catch(_){}}else{const r=m.data().rev;if(typeof r==='number'&&r>(mine.rev||0)){mine={...mine,rev:r};saveMine()}}}catch(e){}}
+async function chkOwn(){if(!FB||!ME||!mine||!mine.everSubmitted||!db)return;try{const m=await db.doc('cards/'+ME).get({source:'server'});if(!m.exists){mine=null;try{localStorage.removeItem(MK);localStorage.removeItem(DK)}catch(_){}data={};DIAG.reset='檔案已被管理員移除，已清除本機資料';try{if(!inWizard)intro(true)}catch(_){}}else{const r=m.data().rev;if(typeof r==='number'&&r>(mine.rev||0)){mine={...mine,rev:r};saveMine()}}}catch(e){}}
 const dbReady=(async()=>{db=await getDB();if(!FB&&!ME)ME=devId();if(!DIAG.mode)DIAG.mode=window.claude?'claude':'local';DIAG.uid=ME||DIAG.uid;if(FB&&DIAG.mode!=='firebase')showWarn();chkOwn();
   if(!db||FB)return; /* Firebase：等使用者打開小冊子才讀取（見 loadCards） */
   db.collection('cards').onSnapshot(s=>{cards=s.docs.map(d=>({...d.data(),_id:d.id}));count()},()=>{});
