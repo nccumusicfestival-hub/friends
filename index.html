@@ -29,6 +29,7 @@ p{line-height:1.6;color:var(--sub)}
 .modal{position:fixed;inset:0;z-index:90;background:#02030acc;display:flex;align-items:center;justify-content:center;padding:20px;animation:fi .25s ease both}.mbox{width:100%;max-width:380px;margin:0}
 .hint.over{color:#ff6b6b;font-weight:700}.shake{animation:sk .35s}@keyframes sk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .nw{display:block;white-space:nowrap;overflow:hidden}
+#fsHint{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:300;max-width:92vw;padding:10px 18px;border-radius:18px;background:#0e1a3cdd;color:#e9fbf7;font-size:14px;font-weight:700;box-shadow:0 6px 18px #0a2a3a66;touch-action:pan-y;animation:fsb 1.6s ease-in-out infinite}#fsHint b{display:inline-block;margin-right:6px;animation:fsu 1.2s ease-in-out infinite}@keyframes fsb{50%{opacity:.78}}@keyframes fsu{50%{transform:translateY(-4px)}}
 .hint{text-align:center;font-size:13px;color:var(--sub);min-height:18px;margin-top:8px}
 .prog{height:10px;border-radius:6px;margin:0 2px 16px;box-shadow:inset 3px 3px 6px var(--lo),inset -3px -3px 6px var(--hi);overflow:hidden}
 .prog i{display:block;height:100%;background:var(--pearl);border-radius:6px;transition:width .35s}
@@ -54,7 +55,7 @@ p{line-height:1.6;color:var(--sub)}
 .pvw{position:relative;margin-top:14px}.stp{position:absolute;right:4%;bottom:6%;transform:rotate(-14deg);border:3px double #ff7a6b;color:#ff7a6b;border-radius:10px;padding:6px 14px;text-align:center;background:#1a0f1488;pointer-events:none;box-shadow:0 0 0 2px #1a0f1455}.stp b{display:block;font-size:20px;letter-spacing:.12em}.stp small{display:block;font-size:11px;letter-spacing:.1em;opacity:.9}.stp.drop{animation:stp .38s .35s cubic-bezier(.3,1.6,.5,1) both}@keyframes stp{from{opacity:0;transform:rotate(-30deg) scale(2.6)}to{opacity:1;transform:rotate(-14deg) scale(1)}}
 .pv{width:100%;display:block;border-radius:16px;margin-top:14px;box-shadow:6px 6px 16px var(--lo),-4px -4px 12px var(--hi)}
 .media{margin-top:14px;padding:12px;border-radius:18px;box-shadow:inset 5px 5px 10px var(--lo),inset -5px -5px 10px var(--hi)}
-.media audio{width:100%;height:42px}
+.media audio{width:100%;height:42px}.media .mc{text-align:center;min-width:0}.media .mc .btn{margin:2px auto 0;max-width:100%}.media.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}@media (max-width:480px){.media.two{grid-template-columns:1fr}}
 .media iframe{width:100%;border:0;border-radius:14px;display:block}
 .lbl{text-align:center;font-size:13px;color:var(--sub);margin:0 0 8px}
 .wide #app{max-width:720px}
@@ -71,7 +72,7 @@ p{line-height:1.6;color:var(--sub)}
 .cwrap{text-align:center;margin:4px 0}
 #vBook{display:flex;flex-direction:column;justify-content:center;min-height:calc(100dvh - 130px)}
 .hero{display:block;width:62%;margin:-4px auto 0;filter:drop-shadow(0 6px 10px #0a2a3a38)}
-.info{text-align:center;color:var(--sub);font-size:13px;margin:16px 0 4px}
+.info{text-align:center;color:var(--sub);font-size:13px;margin:26px 0 22px;line-height:1.4}
 #zwrap{position:relative;touch-action:none}#zwrap.zoomed{overflow:visible;z-index:120}#zwrap.zoomed::before{content:'';position:fixed;inset:0;background:var(--bg) var(--wall) center/cover;z-index:-1}#zX{display:none}#zwrap.zoomed #zX{display:block;position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:130;min-height:40px;padding:8px 14px;font-size:14px;flex:none}#zm{transform-origin:0 0;will-change:transform}
 .pager{display:flex;align-items:center;gap:10px;margin-top:22px;position:relative;z-index:1}#stage{position:relative;z-index:40}.pager .btn{flex:1;min-height:48px;font-size:16px}.cwrap #jBtn{display:none}@media (pointer:coarse) and (max-height:600px) and (orientation:landscape){.cwrap #jBtn:not([hidden]){display:inline-block}}
 .pager button.num{background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:10px 6px;color:#2b4fb0}.pager button.num:disabled{text-decoration:none;color:var(--sub);cursor:default}.pager .num{min-width:70px;text-align:center;color:var(--sub);font-size:14px}
@@ -130,10 +131,10 @@ button,.tab,.btn,.sw,a.btn{touch-action:manipulation}
 <button class="btn sm" id="toMine2">‹ 我的檔案</button>
 <section id="vBook" hidden>
   <div id="stage"><button class="btn sbtn" id="sL" aria-label="上一頁">‹</button><div id="zwrap"><div id="zm"><div id="cam"><div id="book"></div></div></div></div><button class="btn sbtn" id="sR" aria-label="下一頁">›</button></div>
+  <div class="media" id="dock" hidden></div>
   <div class="pager" id="pager" hidden><button class="btn" id="pPrev">‹ 上一頁</button><button class="num" id="pNum" aria-label="跳到指定頁碼"></button><button class="btn" id="pNext">下一頁 ›</button></div>
   <div class="info nw" id="info"></div>
   <div class="cwrap"><button class="btn sm" id="toMine">‹ 回到我的檔案</button> <button class="btn sm" id="zReset" hidden>還原大小</button> <button class="btn sm" id="jBtn" hidden></button> <button class="btn sm" id="toCover" hidden>↩ 回到封面</button></div>
-  <div class="media" id="dock" hidden></div>
 </section>
 </div>
 <script src="firebase-config.js"></script>
@@ -179,7 +180,7 @@ function audioUri(u){const m=/^data:([^;,]*)/.exec(u)||['data:',''];const t=m[1]
 async function compressFile(file){const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();await ac.resume();const buf=await ac.decodeAudioData(await file.arrayBuffer()),dest=ac.createMediaStreamDestination(),src=ac.createBufferSource();src.buffer=buf;src.connect(dest);const p=record(dest.stream,Math.min(buf.duration,12)*1000+250);src.start();const b=await p;ac.close();return b}
 
 /* ===== wizard ===== */
-function fitAll(){document.querySelectorAll('.nw').forEach(e=>{e.style.fontSize='';if(!e.clientWidth)return;let f=parseFloat(getComputedStyle(e).fontSize);const min=9;while(e.scrollWidth>e.clientWidth+.5&&f>min){f-=.5;e.style.fontSize=f+'px'}})}
+function fitAll(){document.querySelectorAll('.nw').forEach(e=>{e.style.fontSize='';e.style.whiteSpace='';e.style.textWrap='';if(!e.clientWidth)return;const f0=parseFloat(getComputedStyle(e).fontSize),min=Math.max(10,f0*.8);let f=f0;while(e.scrollWidth>e.clientWidth+.5&&f>min){f-=.5;e.style.fontSize=f+'px'}if(e.scrollWidth>e.clientWidth+.5){e.style.fontSize='';e.style.whiteSpace='normal';e.style.textWrap='balance'}})}
 addEventListener('resize',()=>requestAnimationFrame(fitAll));addEventListener('orientationchange',()=>setTimeout(fitAll,250));
 const html=h=>{V.innerHTML=h;requestAnimationFrame(fitAll)};
 function rstHTML(){return(FB||!window.__PREVIEW)?'':'<div class="hint" style="margin-top:18px"><button class="btn sm" id="rst" style="flex:none;font-size:13px;padding:9px 14px">🔄 重新開始測試（預覽版專用）</button></div>'}
@@ -283,9 +284,9 @@ async function finish(from){
   const ever=!!mine.everSubmitted,synced=ever&&!!mine.synced,left=editsLeft(),blocked=ever&&!synced&&left<=0;
   const subLabel=!ever?'放進小冊子':synced?'進入小冊子':blocked?'修改次數已用完':`更新小冊子（還可更新 ${left} 次）`;
   const HINT={
-    H:sv?'這一版就是小冊子裡會顯示的樣子，可以儲存或分享圖片。':!ever?'這一版就是小冊子裡會顯示的樣子。確認沒問題，按下方「放進小冊子」。':synced?'這一版就是目前小冊子裡的樣子。想看小冊子，按下方「進入小冊子」。':blocked?'修改次數已用完，無法再更新小冊子；你還是可以儲存或分享圖片。':`按下方「更新小冊子」會把修改放進小冊子，更新後還剩 ${left-1} 次。`,
-    S:'這一版是給 IG 限動用的直式圖片，只能儲存或分享，不會放進小冊子。'};
-  html(`<div class="neu"><span class="chip">完成</span><h2>你的麻吉小檔案</h2><div class="vsel"><button class="vt on" id="tH"><span class="th"><img src="${F2.H.u}" alt=""></span><b>橫式版</b><small>放進小冊子用</small></button><button class="vt" id="tS"><span class="th"><img src="${F2.S.u}" alt=""></span><b>IG 限動版</b><small>分享、存相簿</small></button></div><p class="hint pulse nw" id="igcue">想發 IG 限動？點上面的「IG 限動版」 👆</p><p class="hint" id="tabhint" style="margin:8px 0 0"></p><img class="pv" id="pvi" src="${F2.H.u}" alt="檔案圖"><div class="col" style="margin-top:16px"><button class="btn go" id="sub" ${blocked?'disabled':''}>${subLabel}</button><button class="btn go" id="share">儲存這一版到相簿</button></div><p class="hint nw">長按圖片也能儲存。</p><p class="hint" id="igwarn" hidden style="margin:20px 0 0;padding-top:14px;border-top:1px dashed rgba(14,26,60,.22)"><span class="nw">📌 因為 IG 版面有限，只保留部分填寫內容，敬請見諒。</span><span class="nw">並歡迎至官方 IG 使用「輪到你了」貼圖功能轉發分享！</span></p><div class="hint" id="msg"></div></div><div class="bar${from==='mine'?' one':''}" id="bar3"><button class="btn" id="bk3">‹ 上一步</button>${from==='mine'?'':'<button class="btn" id="bk4">回到我的檔案</button>'}</div>`);
+    H:sv?'小冊子裡就是這個樣子，可儲存或分享。':!ever?'確認沒問題，按下方「放進小冊子」。':synced?'想看小冊子，按下方「進入小冊子」。':blocked?'修改次數已用完，仍可儲存或分享圖片。':`按下方「更新小冊子」，更新後還剩 ${left-1} 次。`,
+    S:'IG 限動用的直式圖片，只能儲存或分享。'};
+  html(`<div class="neu"><span class="chip">完成</span><h2>你的麻吉小檔案</h2><div class="vsel"><button class="vt on" id="tH"><span class="th"><img src="${F2.H.u}" alt=""></span><b>橫式版</b><small>放進小冊子用</small></button><button class="vt" id="tS"><span class="th"><img src="${F2.S.u}" alt=""></span><b>IG 限動版</b><small>分享、存相簿</small></button></div><p class="hint pulse nw" id="igcue">想發 IG 限動？點上面的「IG 限動版」 👆</p><p class="hint nw" id="tabhint" style="margin:8px 0 0"></p><img class="pv" id="pvi" src="${F2.H.u}" alt="檔案圖"><div class="col" style="margin-top:16px"><button class="btn go" id="sub" ${blocked?'disabled':''}>${subLabel}</button><button class="btn go" id="share">儲存這一版到相簿</button></div><p class="hint nw">長按圖片也能儲存。</p><p class="hint" id="igwarn" hidden style="margin:20px 0 0;padding-top:14px;border-top:1px dashed rgba(14,26,60,.22)"><span class="nw">📌 因為 IG 版面有限，只保留部分填寫內容，敬請見諒。</span><span class="nw">並歡迎至官方 IG 使用「輪到你了」貼圖功能轉發分享！</span></p><div class="hint" id="msg"></div></div><div class="bar${from==='mine'?' one':''}" id="bar3"><button class="btn" id="bk3">‹ 上一步</button>${from==='mine'?'':'<button class="btn" id="bk4">回到我的檔案</button>'}</div>`);
   let cur='H';
   let ctm;const vs=$('.vsel');const collapse=ms=>{clearTimeout(ctm);ctm=setTimeout(()=>vs.classList.add('mini'),ms)};vs.addEventListener('pointerdown',()=>{if(vs.classList.contains('mini')){vs.classList.remove('mini');vs.dataset.skip='1';collapse(3500)}},true);vs.addEventListener('click',e=>{if(vs.dataset.skip){delete vs.dataset.skip;e.stopPropagation();e.preventDefault()}},true);
   const tab=k=>{cur=k;if(k==='S')igSeen=true;$('#tS').classList.toggle('on',k==='S');$('#tH').classList.toggle('on',k==='H');const im=$('#pvi');im.src=F2[k].u;im.classList.toggle('st',k==='S');$('#tabhint').textContent=HINT[k];$('#igwarn').hidden=k!=='S';$('#sub').hidden=k==='S'||sv;$('#igcue').hidden=igSeen||k==='S';requestAnimationFrame(fitAll)};tab('H');
@@ -364,7 +365,7 @@ async function submit(){
 
 /* ===== booklet: smooth page-curl (one canvas, no strips) ===== */
 const sorted=()=>cards.slice().sort((a,b)=>((a.createdAt||0)-(b.createdAt||0))||String(a._id||'').localeCompare(String(b._id||''))); /* 先放進小冊子的在前面，頁碼由小到大 */
-function stamp(c,i){const x=c.getContext('2d'),k=c.width/1200;x.save();x.setTransform(k,0,0,k,0,0);x.textAlign='right';x.textBaseline='alphabetic';x.font=`400 21px ${F}`;x.fillStyle='#dcecffcc';x.fillText('第 '+(i+1)+' 頁',1104,835);x.restore()}
+function stamp(c,i){return;const x=c.getContext('2d'),k=c.width/1200;x.save();x.setTransform(k,0,0,k,0,0);x.textAlign='right';x.textBaseline='alphabetic';x.font=`400 21px ${F}`;x.fillStyle='#dcecffcc';x.fillText('第 '+(i+1)+' 頁',1104,835);x.restore()}
 const camEl=$('#cam'),mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},cache={};
 let buildTok=0,rsT;
 const camSet=z=>{camEl.style.transform=`translateX(${(50*z).toFixed(2)}%) scale(${(1-.5*z).toFixed(4)})`};
@@ -573,13 +574,13 @@ function mediaPills(c){if(!c||!opened)return;const hasV=!!c.voiceId,hasS=!!(c.so
       if(t-slArm<380){e.preventDefault();slArm=0;a.classList.remove('arm');T.textContent='';const[cx,cy]=rel(e.clientX,e.clientY);zoomAt(2.5,cx,cy);return}slArm=0}}}
 const killMedia=()=>{book.querySelectorAll('.pbtn').forEach(o=>o.remove());if(curAud){try{curAud.pause()}catch(e){}curAud=null}};
 function dock(){
-  killMedia();
-  const d=$('#dock'),c=L[idx];d.innerHTML='';if(!opened||!c||(!c.voiceId&&!c.songUrl)){d.hidden=true;return}d.hidden=false;
-  const tok=++dockFor;
-  if(c.voiceId){const p=document.createElement('p');p.className='lbl';p.textContent='🔊 喜歡的聲音：'+(c.sound||'');d.appendChild(p);const a=document.createElement('audio');a.controls=true;d.appendChild(a);
+  killMedia();const d=$('#dock'),c=L[idx];d.innerHTML='';d.classList.remove('two');if(!opened||!c||(!c.voiceId&&!c.songUrl)){d.hidden=true;return}d.hidden=false;
+  const tok=++dockFor,cell=()=>{const e=document.createElement('div');e.className='mc';d.appendChild(e);return e};
+  if(c.voiceId&&c.songUrl)d.classList.add('two');
+  if(c.voiceId){const e=cell(),p=document.createElement('p');p.className='lbl';p.textContent='🔊 喜歡的聲音：'+(c.sound||'');e.appendChild(p);const a=document.createElement('audio');a.controls=true;e.appendChild(a);
     if(c.voiceLocal)a.src=c.voiceLocal;else if(db)db.doc('voices/'+c.voiceId).get().then(s=>{if(tok===dockFor&&s.exists)a.src=s.data().data}).catch(()=>{})}
-  if(c.songUrl){const p=document.createElement('p');p.className='lbl';p.style.marginTop=c.voiceId?'14px':'0';p.textContent='♪ 推薦歌曲：'+(c.song||'');d.appendChild(p);
-    {const a=document.createElement('a');a.textContent='▶ 開啟連結聆聽';a.className='btn sm';a.style.cssText='display:inline-block;text-decoration:none;color:#b5c6ff';if(songOk(c.songUrl)){a.href=c.songUrl;a.target='_blank';a.rel='noopener noreferrer'}d.appendChild(a)}}
+  if(c.songUrl){const e=cell(),p=document.createElement('p');p.className='lbl';p.textContent='♪ 推薦歌曲：'+(c.song||'');e.appendChild(p);
+    const a=document.createElement('a');a.textContent='▶ 開啟連結聆聽';a.className='btn sm';a.style.cssText='display:inline-block;text-decoration:none;color:#2b4fb0';if(songOk(c.songUrl)){a.href=c.songUrl;a.target='_blank';a.rel='noopener noreferrer'}e.appendChild(a)}
 }
 function go(v){
   {const d=$('#drf');if(d)d.remove()}
@@ -589,15 +590,22 @@ function go(v){
   $('#tFill').classList.toggle('on',v==='fill');$('#tBook').classList.toggle('on',v==='book');
   try{if(PHONE()){if(v==='book'){const f=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:'hide'});Promise.resolve(f).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}
     else{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}}}catch(_){}
-  if(v==='book'){opened=false;idx=0;if(FB&&(!loadedAt||Date.now()-loadedAt>180000))loadCards();else build()}else if(step<0||!V.innerHTML)intro();
+  if(v==='book'){setTimeout(()=>window.fsHintUpd&&fsHintUpd(),900);opened=false;idx=0;if(FB&&(!loadedAt||Date.now()-loadedAt>180000))loadCards();else build()}else if(step<0||!V.innerHTML)intro();
   if(v==='fill'&&mineDone){mineDone=false;padDirty=false;intro()}
 }
 let mineDone=false;
+/* 手機橫向、網址列還在時：提示往上滑，讓畫面變全螢幕 */
+{const h=document.createElement('div');h.id='fsHint';h.hidden=true;h.innerHTML='<b>↑</b> 往上滑一下，網址列收起後就是全螢幕';document.body.appendChild(h);let t=0;
+ const land=()=>matchMedia('(orientation:landscape)').matches,small=()=>Math.min(screen.width,screen.height);
+ const barsOn=()=>document.body.classList.contains('wide')&&PHONE()&&land()&&!document.fullscreenElement&&innerHeight<small()-34;
+ const upd=()=>{clearTimeout(t);if(barsOn()){h.hidden=false;t=setTimeout(()=>{h.hidden=true},9000)}else h.hidden=true};
+ addEventListener('resize',()=>setTimeout(upd,250));addEventListener('orientationchange',()=>setTimeout(upd,500));document.addEventListener('fullscreenchange',upd);
+ h.addEventListener('pointerdown',()=>{h.hidden=true});window.fsHintUpd=upd}
 /* 手機橫向：盡量全螢幕（Android 可以；iPhone 的瀏覽器不開放網頁全螢幕，只能把網址列捲掉或「加入主畫面」） */
 {const wantFS=()=>document.body.classList.contains('wide')&&PHONE()&&matchMedia('(orientation:landscape)').matches&&!document.fullscreenElement;
  const tryFS=()=>{try{const f=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:'hide'});Promise.resolve(f).catch(()=>{})}catch(e){}};
  addEventListener('pointerdown',()=>{if(wantFS())tryFS()},{passive:true});
- const hideBars=()=>{if(wantFS()||(document.body.classList.contains('wide')&&PHONE()&&matchMedia('(orientation:landscape)').matches)){document.documentElement.style.minHeight='calc(100dvh + 2px)';setTimeout(()=>scrollTo(0,1),60)}else document.documentElement.style.minHeight=''};
+ const hideBars=()=>{if(wantFS()||(document.body.classList.contains('wide')&&PHONE()&&matchMedia('(orientation:landscape)').matches)){document.documentElement.style.minHeight='calc(100dvh + 90px)';setTimeout(()=>scrollTo(0,1),60)}else document.documentElement.style.minHeight=''};
  addEventListener('orientationchange',()=>setTimeout(hideBars,350));addEventListener('resize',()=>setTimeout(hideBars,200))}
 $('#tHome').onclick=()=>{go('fill');intro(true)};$('#tFill').onclick=()=>go('fill');$('#tBook').onclick=()=>go('book');
 intro();
