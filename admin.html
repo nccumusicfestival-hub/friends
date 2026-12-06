@@ -70,7 +70,7 @@ async function start(){
   auth.onAuthStateChanged(u=>{
     if(u&&u.isAnonymous)u=null; /* 一般訪客的匿名身分不算登入，不顯示管理面板（也不登出，避免訪客失去自己的檔案身分） */
     $('#login').hidden=!!u;$('#panel').hidden=!u;
-    if(u){$('#msg').textContent='已登入：'+u.email;reset()}else{$('#msg').textContent=''}
+    if(u){$('#msg').textContent='已登入：'+u.email+'　UID：'+u.uid;reset()}else{$('#msg').textContent=''}
   });
 }
 $('#go').onclick=async()=>{
@@ -120,7 +120,7 @@ async function row(c){
       if(c.voiceId&&c.voiceId!=='local')bt.delete(db.doc('voices/'+c.voiceId));
       await bt.commit();
       el.remove();shown--;$('#total').textContent=`已載入 ${shown} 份`;
-    }catch(e){del.disabled=false;del.textContent='刪除並封鎖';sm.textContent='刪除失敗：沒有管理權限（請確認規則裡的 UID）或網路問題'}
+    }catch(e){del.disabled=false;del.textContent='刪除並封鎖';sm.textContent='刪除失敗（'+(e&&e.code||'未知')+'）：'+(e&&e.code==='permission-denied'?'規則沒有放行你的帳號。請把頁面上方「已登入」那行的 UID 填進 Firestore 規則的 isAdmin()，並按「發布」。':'請檢查網路後重試。')}
   };
   const only=document.createElement('button');only.className='btn sm';only.textContent='僅刪除';let ar2=0;
   only.onclick=async()=>{
@@ -132,7 +132,7 @@ async function row(c){
       if(c.voiceId&&c.voiceId!=='local')bt.delete(db.doc('voices/'+c.voiceId));
       await bt.commit();
       el.remove();shown--;$('#total').textContent=`已載入 ${shown} 份`;
-    }catch(e){only.disabled=false;del.disabled=false;only.textContent='僅刪除';sm.textContent='刪除失敗：沒有管理權限（請確認規則裡的 UID）或網路問題'}
+    }catch(e){only.disabled=false;del.disabled=false;only.textContent='僅刪除';sm.textContent='刪除失敗（'+(e&&e.code||'未知')+'）：'+(e&&e.code==='permission-denied'?'規則沒有放行你的帳號。請把頁面上方「已登入」那行的 UID 填進 Firestore 規則的 isAdmin()，並按「發布」。':'請檢查網路後重試。')}
   };
   el.append(cv,info,only,del);return el;
 }

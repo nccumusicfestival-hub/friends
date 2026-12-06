@@ -538,7 +538,7 @@ function setCover(p){coverF=p;camSet(p);const t=book.querySelector('.tip');if(t&
 function loadCards(){
   if(loadP)return loadP;busy=true;stg=null;book.innerHTML='<div class="empty">小冊子載入中…</div>';
   loadP=(async()=>{await dbReady;
-    try{const s=await db.collection('cards').orderBy('createdAt','desc').limit(Math.min(100,Math.max(1,parseInt(window.MAX_CARDS)||100))).get();cards=s.docs.map(d=>({...d.data(),_id:d.id}));if(ME&&!cards.some(c=>c._id===ME)&&mine&&mine.everSubmitted){try{const m=await db.doc('cards/'+ME).get();if(m.exists)cards.push({...m.data(),_id:m.id})}catch(e){}}loadedAt=Date.now();DIAG.loadMsg='成功，讀到 '+cards.length+' 份'}
+    try{const s=await db.collection('cards').orderBy('createdAt','desc').limit(Math.min(100,Math.max(1,parseInt(window.MAX_CARDS)||100))).get();cards=s.docs.map(d=>({...d.data(),_id:d.id}));if(ME&&!cards.some(c=>c._id===ME)&&mine&&mine.everSubmitted){try{const m=await db.doc('cards/'+ME).get();if(m.exists)cards.push({...m.data(),_id:m.id});else if(!m.metadata||!m.metadata.fromCache){mine={...mine,everSubmitted:false,synced:false,rev:0,edited:false,saved:false};saveMine();DIAG.reset='檔案已被管理員移除，已回到可重新填寫';setTimeout(()=>{try{if(!inWizard&&!$('#vFill').hidden)mineScreen()}catch(_){}},0)}}catch(e){}}loadedAt=Date.now();DIAG.loadMsg='成功，讀到 '+cards.length+' 份'}
     catch(e){busy=false;loadP=null;DIAG.loadMsg='失敗：'+errTxt(e);if(!$('#vBook').hidden)book.innerHTML='<div class="empty">載入失敗（'+esc(errTxt(e).split(' ')[0]||'網路')+'）<br>請檢查網路後重新進入小冊子</div>';return}
     loadP=null;busy=false;count()})();return loadP}
 const stepP=(dir,p)=>opened?setP(dir,p):setCover(p);
