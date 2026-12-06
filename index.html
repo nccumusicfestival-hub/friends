@@ -12,6 +12,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100dvh;overflow-x:hidden;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;color:var(--tx);background:var(--bg)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;border:solid transparent;border-width:clamp(22px,5.5vw,48px);border-image:var(--wallP) 193 fill/clamp(22px,5.5vw,48px)/0 round}
 @media (pointer:coarse){body::after{border-width:clamp(30px,8vw,48px);border-image-width:clamp(30px,8vw,48px);transform:translateZ(0);-webkit-transform:translateZ(0);z-index:-1}}
+.endm{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:45;max-width:min(86vw,440px);padding:10px 18px;border-radius:16px;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;text-align:center;box-shadow:4px 4px 10px var(--lo),-4px -4px 10px var(--hi);opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}.endm.on{opacity:1;transform:translate(-50%,0)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:.9;background:radial-gradient(circle at 15% 8%,#b5c6ff18,transparent 40%),radial-gradient(circle at 90% 85%,#b6f1e418,transparent 45%)}
 #app{max-width:560px;margin:auto;padding:12px 16px 8px}
 header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;margin-bottom:14px}
@@ -122,7 +123,6 @@ button,.tab,.btn,.sw,a.btn{touch-action:manipulation}
  body.wide #sL{margin-right:clamp(24px,4.5vw,40px)}
  body.wide #sR{margin-left:clamp(12px,2.2vw,22px)}
  .sbtn{box-shadow:3px 3px 8px var(--lo),-3px -3px 8px var(--hi),inset 1px 1px 0 #ffffff33}#sL{box-shadow:1px 1px 4px var(--lo),-1px -1px 4px var(--hi),inset 1px 1px 0 #ffffff33}
- .endm{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:60;max-width:min(86vw,440px);padding:10px 18px;border-radius:16px;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;text-align:center;box-shadow:4px 4px 10px var(--lo),-4px -4px 10px var(--hi);opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}.endm.on{opacity:1;transform:translate(-50%,0)}
  body.wide #app{padding-right:calc(max(10px,env(safe-area-inset-right)) + 58px)}
  body.wide #dock,body.wide .cwrap,body.wide .info{display:none!important}
  body.wide{min-height:calc(100dvh + 150px)}
@@ -238,6 +238,7 @@ function qHTML(s){
   return h+'</div>'}
 const capNote=p=>{const cs=p.qs.filter(s=>s.cap||s.count);if(!cs.length)return '';const n=s=>s.count?11:Math.floor(s.cap),cnt={};cs.forEach(s=>cnt[n(s)]=(cnt[n(s)]||0)+1);const m=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||b-a)[0];return `<p class="hint pcap" data-cap="${m}">每格最多 ${m} 字</p>`};
 function show(i){
+  if(mine&&mine.everSubmitted&&editsLeft()<=0){editing=false;return mineScreen()}
   step=i;inWizard=true;saveDraft();const p=PAGES[i];let body;
   if(p.draw)body=`<h2>畫一張自畫像</h2><p class="hint" id="phint">用手指直接畫一張自畫像吧（可略過）。</p><canvas id="pad" width="360" height="360"></canvas><div class="tools">${['#1a2a5e','#e0384f','#f2a31b','#2fa36b','#2f6fe0','#8a4fd0'].map((c,j)=>`<span class="sw ${j?'':'on'}" data-c="${c}" style="background:${c}"></span>`).join('')}</div><div class="tools"><button class="btn sm" id="er">橡皮擦</button><button class="btn sm" id="clr">清除</button></div>`;
   else body=(p.grid?`<div class="qgrid">${p.qs.map(qHTML).join('')}</div>`:p.qs.map(qHTML).join(''))+capNote(p);
@@ -525,9 +526,9 @@ async function build(coverOpen=false){
   paint();info();dock();$('#toCover').hidden=!opened;busy=false;hiEl=null;hiFor=-1;if(zs>1.05)showHi();
 }
 function myIdx(){const id=ME||'local';return L.findIndex(c=>c._id===id||c._id==='local')}
-let endT=0;function endMsg(on){let e=$('#endm');if(!e){e=document.createElement('div');e.id='endm';e.className='endm';e.textContent='🎉 恭喜你看完麻吉手冊啦！不知道這趟下來，有沒有交到新朋友呢？';document.body.appendChild(e)}clearTimeout(endT);if(on){endT=setTimeout(()=>{e.classList.add('on');endT=setTimeout(()=>e.classList.remove('on'),7000)},700)}else e.classList.remove('on')}
+let endT=0;function endMsg(on){let e=$('#endm');if(!e){e=document.createElement('div');e.id='endm';e.className='endm';e.innerHTML='🎉 恭喜你看完麻吉手冊啦！<br>不知道這趟下來，有沒有交到新朋友呢？';document.body.appendChild(e)}clearTimeout(endT);if(on){endT=setTimeout(()=>{e.classList.add('on');endT=setTimeout(()=>e.classList.remove('on'),7000)},700)}else e.classList.remove('on')}
 function info(){const n=L.length,on=opened&&n;$('#info').textContent=on?'歡迎放大看細節（雙指放大、雙擊還原）；也可以點頁碼，輸入想看的頁數':'';requestAnimationFrame(fitAll);
-  endMsg(!!(opened&&n>1&&idx>=n-1));
+  endMsg(!!(opened&&n>1&&idx>=n-1&&!$('#vBook').hidden));
   {const sl=$('#sL'),sr=$('#sR');if(sl&&sr){sl.disabled=!opened;sr.disabled=opened?(idx>=n-1):false}}
   $('#pager').hidden=!n;if(n){$('#pPrev').textContent=idx<=0?'‹ 回封面':'‹ 上一頁';$('#pPrev').disabled=!opened;$('#pNext').textContent=opened?'下一頁 ›':'翻開冊子 ›';$('#pNext').disabled=opened&&idx>=n-1;const pn=$('#pNum');pn.disabled=!opened||n<2;pn.textContent=opened?`${idx+1} / ${n}`:''}
   $('#jBtn').hidden=!(on&&n>1);$('#jBtn').textContent=`${idx+1} / ${n} 頁　✎`}
@@ -538,7 +539,7 @@ function setCover(p){coverF=p;camSet(p);const t=book.querySelector('.tip');if(t&
 function loadCards(){
   if(loadP)return loadP;busy=true;stg=null;book.innerHTML='<div class="empty">小冊子載入中…</div>';
   loadP=(async()=>{await dbReady;
-    try{const s=await db.collection('cards').orderBy('createdAt','desc').limit(Math.min(100,Math.max(1,parseInt(window.MAX_CARDS)||100))).get();cards=s.docs.map(d=>({...d.data(),_id:d.id}));if(ME&&!cards.some(c=>c._id===ME)&&mine&&mine.everSubmitted){try{const m=await db.doc('cards/'+ME).get();if(m.exists)cards.push({...m.data(),_id:m.id});else if(!m.metadata||!m.metadata.fromCache){mine={...mine,everSubmitted:false,synced:false,rev:0,edited:false,saved:false};saveMine();DIAG.reset='檔案已被管理員移除，已回到可重新填寫';setTimeout(()=>{try{if(!inWizard&&!$('#vFill').hidden)mineScreen()}catch(_){}},0)}}catch(e){}}loadedAt=Date.now();DIAG.loadMsg='成功，讀到 '+cards.length+' 份'}
+    try{const s=await db.collection('cards').orderBy('createdAt','desc').limit(Math.min(100,Math.max(1,parseInt(window.MAX_CARDS)||100))).get();cards=s.docs.map(d=>({...d.data(),_id:d.id}));if(ME&&!cards.some(c=>c._id===ME)&&mine&&mine.everSubmitted){try{const m=await db.doc('cards/'+ME).get();if(m.exists)cards.push({...m.data(),_id:m.id})}catch(e){}}chkOwn();loadedAt=Date.now();DIAG.loadMsg='成功，讀到 '+cards.length+' 份'}
     catch(e){busy=false;loadP=null;DIAG.loadMsg='失敗：'+errTxt(e);if(!$('#vBook').hidden)book.innerHTML='<div class="empty">載入失敗（'+esc(errTxt(e).split(' ')[0]||'網路')+'）<br>請檢查網路後重新進入小冊子</div>';return}
     loadP=null;busy=false;count()})();return loadP}
 const stepP=(dir,p)=>opened?setP(dir,p):setCover(p);
@@ -635,7 +636,8 @@ function dock(){
     const a=document.createElement('a');a.textContent='▶ 開啟連結聆聽';a.className='btn sm';a.style.cssText='display:inline-block;text-decoration:none;color:#2b4fb0';if(songOk(c.songUrl)){a.href=c.songUrl;a.target='_blank';a.rel='noopener noreferrer'}e.appendChild(a)}
   if(!c.voiceId)sideUpd(null);
 }
-function go(v){
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkOwn()});
+function go(v){try{endMsg(false)}catch(_){}
   {const d=$('#drf');if(d)d.remove()}
   resetZoom();
   document.body.classList.toggle('wide',v==='book');
@@ -699,7 +701,8 @@ async function getDB(){
   try{if(window.claude)return await claude.use('db')}catch(e){}
   try{localStorage.setItem('rm:t','1');localStorage.removeItem('rm:t');return makeLocalDB()}catch(e){return null}
 }
-const dbReady=(async()=>{db=await getDB();if(!FB&&!ME)ME=devId();if(!DIAG.mode)DIAG.mode=window.claude?'claude':'local';DIAG.uid=ME||DIAG.uid;if(FB&&DIAG.mode!=='firebase')showWarn();
+async function chkOwn(){if(!FB||!ME||!mine||!mine.everSubmitted||!db)return;try{const m=await db.doc('cards/'+ME).get({source:'server'});if(!m.exists){mine={...mine,everSubmitted:false,synced:false,rev:0,edited:false,saved:false};saveMine();DIAG.reset='檔案已被管理員移除，已回到可重新填寫';try{if(!inWizard&&!$('#vFill').hidden)mineScreen()}catch(_){}}else{const r=m.data().rev;if(typeof r==='number'&&r>(mine.rev||0)){mine={...mine,rev:r};saveMine()}}}catch(e){}}
+const dbReady=(async()=>{db=await getDB();if(!FB&&!ME)ME=devId();if(!DIAG.mode)DIAG.mode=window.claude?'claude':'local';DIAG.uid=ME||DIAG.uid;if(FB&&DIAG.mode!=='firebase')showWarn();chkOwn();
   if(!db||FB)return; /* Firebase：等使用者打開小冊子才讀取（見 loadCards） */
   db.collection('cards').onSnapshot(s=>{cards=s.docs.map(d=>({...d.data(),_id:d.id}));count()},()=>{});
 })();
