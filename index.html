@@ -11,8 +11,12 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100dvh;overflow-x:hidden;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;color:var(--tx);background:var(--bg)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;border:solid transparent;border-width:clamp(22px,5.5vw,48px);border-image:var(--wallP) 193 fill/clamp(22px,5.5vw,48px)/0 round}
-@media (pointer:coarse){body::after{border-width:clamp(30px,8vw,48px);border-image-width:clamp(30px,8vw,48px);transform:translateZ(0);-webkit-transform:translateZ(0);z-index:-1}}
-.endm{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:45;max-width:min(86vw,440px);padding:10px 18px;border-radius:16px;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;text-align:center;box-shadow:4px 4px 10px var(--lo),-4px -4px 10px var(--hi);opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}.endm.on{opacity:1;transform:translate(-50%,0)}
+
+#ftr{margin:26px 0 14px;padding:0 8px;text-align:center;font-size:clamp(9px,3.1vw,13px);line-height:1.7;white-space:nowrap;color:var(--tx);opacity:.75}#ftr a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}body.wide #ftr{display:none}
+.wt{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;background:#02030a55}.wt[hidden]{display:none}.wt>div{display:flex;align-items:center;gap:12px;padding:16px 22px;border-radius:18px;background:var(--bg);color:var(--tx);font-size:15px;box-shadow:0 10px 28px #00000066;border:1px solid #ffffff45}.spin{width:20px;height:20px;border-radius:50%;border:3px solid #0e1a3c33;border-top-color:#0e1a3c;animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}header h1{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}header h1 img{pointer-events:none;-webkit-user-drag:none}
+
+
+.endm{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:45;width:max-content;max-width:min(86vw,440px);display:flex;flex-direction:column;align-items:stretch;gap:8px;pointer-events:none;opacity:0;transition:opacity .5s}.endm.on{opacity:1}.endm .e1,.endm .e2{padding:10px 18px;border-radius:16px;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;text-align:center;box-shadow:4px 4px 10px var(--lo),-4px -4px 10px var(--hi)}.endm .e2{max-height:0;opacity:0;overflow:hidden;margin-top:-8px;padding-top:0;padding-bottom:0;transform:scale(.92);transition:max-height .5s ease,opacity .4s .1s,margin-top .5s ease,padding .5s ease,transform .45s cubic-bezier(.3,1.5,.5,1) .1s}.endm.two .e2{max-height:5em;opacity:1;margin-top:0;padding-top:10px;padding-bottom:10px;transform:none}
 body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:.9;background:radial-gradient(circle at 15% 8%,#b5c6ff18,transparent 40%),radial-gradient(circle at 90% 85%,#b6f1e418,transparent 45%)}
 #app{max-width:560px;margin:auto;padding:12px 16px 8px}
 header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;margin-bottom:14px}
@@ -117,9 +121,9 @@ button,.tab,.btn,.sw,a.btn{touch-action:manipulation}
 @media (pointer:coarse) and (max-height:600px) and (orientation:landscape){
  body.wide header,body.wide #pager{display:none!important}
  body.wide #app{max-width:none;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
- body.wide #vBook{min-height:0;justify-content:flex-start}
- body.wide #app{position:fixed;left:0;right:0;top:0;bottom:0;margin:0;overflow:hidden;box-sizing:border-box}
- body.wide #stage #zwrap{flex:0 1 calc((100dvh - 20px)*4/3)}
+ body.wide #vBook{min-height:0;justify-content:center}
+ body.wide #app{position:fixed;left:0;right:0;top:0;bottom:0;margin:0;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column}body.wide #vBook{flex:1 1 auto}
+ body.wide #stage #zwrap{flex:0 1 calc((100dvh - 30px)*4/3)}
  body.wide .sbtn{position:relative;z-index:40;display:grid;place-items:center;flex:none;width:clamp(38px,6vw,48px);height:clamp(76px,26dvh,104px);padding:0;font-size:28px;line-height:1;border-radius:16px}
  body.wide #sL{margin-right:clamp(24px,4.5vw,40px)}
  body.wide #sR{margin-left:clamp(12px,2.2vw,22px)}
@@ -162,6 +166,7 @@ button,.tab,.btn,.sw,a.btn{touch-action:manipulation}
   <div class="info nw" id="info"></div>
   <div class="cwrap"><button class="btn sm" id="toMine"><svg viewBox="0 0 24 24" width="17" height="17" style="vertical-align:-3px;margin-right:6px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.2L16.6 4.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.2 19 4 20z"/><path d="M14.5 6.3l3.2 3.2"/></svg>回到我的檔案</button> <button class="btn sm" id="zReset" hidden>還原大小</button> <button class="btn sm" id="jBtn" hidden></button> <button class="btn sm" id="toCover" hidden>↩ 回到封面</button></div>
 </section>
+<footer id="ftr">如果有問題，請聯絡雨山祭官方 IG <a href="https://www.instagram.com/nccumusicfestival/" target="_blank" rel="noopener noreferrer">@nccumusicfestival</a></footer>
 </div>
 <script src="firebase-config.js"></script>
 <script src="assets.js"></script>
@@ -227,10 +232,11 @@ addEventListener('resize',()=>requestAnimationFrame(fitAll));addEventListener('o
 let __touched=0;addEventListener('touchstart',()=>{__touched=Date.now()},{passive:true});
 function topNow(){const t0=Date.now();try{scrollTo(0,0)}catch(e){}[60,200,450,800].forEach(d=>setTimeout(()=>{if(__touched<t0&&scrollY>0)scrollTo(0,0)},d))}
 const html=h=>{V.innerHTML=h;try{scrollTo(0,0)}catch(e){}requestAnimationFrame(()=>{fitAll();try{scrollTo(0,0)}catch(e){}})};
-function rstHTML(){if(FB&&mine&&!mine.everSubmitted)return '<div class="hint" style="margin-top:18px"><button class="btn sm" id="rst" style="flex:none;font-size:13px;padding:9px 14px">🗑 清除這支手機上的草稿，從頭開始</button></div>';return(FB||!window.__PREVIEW)?'':'<div class="hint" style="margin-top:18px"><button class="btn sm" id="rst" style="flex:none;font-size:13px;padding:9px 14px">🔄 重新開始測試（預覽版專用）</button></div>'}
+function rstHTML(){return(FB||!window.__PREVIEW)?'':'<div class="hint" style="margin-top:18px"><button class="btn sm" id="rst" style="flex:none;font-size:13px;padding:9px 14px">🔄 重新開始測試（預覽版專用）</button></div>'}
 function sfxStamp(){setTimeout(()=>{if(document.querySelector('.stp.drop'))SFX.stamp()},640)}
 function bindRst(){const b=$('#rst');if(!b)return;b.onclick=async()=>{b.disabled=true;b.textContent='清除中…';try{if(db&&ME&&!FB)await withTimeout(db.doc('cards/'+ME).delete(),6000)}catch(e){}try{localStorage.removeItem(MK);localStorage.removeItem(DK)}catch(e){}location.reload()}}
-function intro(force){step=-1;inWizard=false;if(mine&&!force){data={...mine.data};return mineScreen()}html(`<div class="neu"><img class="hero" src="${A.frame}" alt=""><span class="chip">雨山祭</span><h2>來做一張你的麻吉小檔案！</h2><p>依序回答幾個小問題，最後會生成一張完整的檔案圖，並放進可以翻頁的小冊子。</p><div class="tip2">💡 <b>小提醒：</b><br>一個人只能填寫一次、修改 ${MAX_EDITS} 次！</div><div class="warn"><b>⚠️ 公開閱覽提醒：</b><br>小冊子開放大眾翻閱，內容也可能被拍攝並上傳到網路。請只填寫願意公開分享的資訊，避免提供個人隱私或敏感內容。</div></div>${rstHTML()}<div class="bar"><button class="btn go" id="go">開始填寫</button></div>`);if(mine){const lf=editsLeft(),used=mine.everSubmitted&&lf<=0;$('#go').textContent=used?'修改次數已用完':'從頭修改整份檔案';$('#go').disabled=used;$('#go').onclick=()=>{clearDraft();data={...mine.data};editing=true;show(0)}}else $('#go').onclick=()=>{clearDraft();show(0)};bindDraft();bindRst()}
+function askEdit(){const old=$('#edm');if(old)old.remove();const m=document.createElement('div');m.id='edm';m.className='modal';m.innerHTML='<div class="neu mbox" role="dialog" aria-modal="true"><span class="chip">修改我的檔案</span><p class="hint">要清除全部草稿重新填寫，還是保留內容、逐題修改？</p><div class="col" style="flex-direction:column;gap:10px"><button class="btn go" id="edKeep">逐題修改</button><button class="btn" id="edClr">清除全部草稿，重新填寫</button><button class="btn" id="edNo" style="font-size:14px;opacity:.8">取消</button></div></div>';document.body.appendChild(m);const cl=()=>m.remove();$('#edNo').onclick=cl;m.addEventListener('click',e=>{if(e.target===m)cl()});$('#edKeep').onclick=()=>{cl();editing=true;show(0)};$('#edClr').onclick=()=>{cl();clearDraft();data={};editing=true;show(0)}}
+function intro(force){step=-1;inWizard=false;if(mine&&!force){data={...mine.data};return mineScreen()}html(`<div class="neu"><img class="hero" src="${A.frame}" alt=""><span class="chip">雨山祭</span><h2>來做一張你的麻吉小檔案！</h2><p>小時候沒填完的麻吉檔案，現在接著寫吧！<br>填答幾個小問題，跟過去的自己打聲招呼，也讓朋友們認識現在的你。</p><div class="tip2">💡 <b>小提醒：</b><br>一個人只能填寫一次、修改 ${MAX_EDITS} 次！<br>每題皆非必填，選填自己有興趣的即可。</div><div class="warn"><b>⚠️ 公開閱覽提醒：</b><br>小冊子開放大眾翻閱，內容可能被拍攝上傳。請只填寫願意公開分享的資訊，並避免提供個人隱私或敏感內容。</div></div>${rstHTML()}<div class="bar"><button class="btn go" id="go">開始填寫</button></div>`);if(mine){const lf=editsLeft(),used=mine.everSubmitted&&lf<=0;$('#go').textContent=used?'修改次數已用完':'從頭修改整份檔案';$('#go').disabled=used;$('#go').onclick=()=>{clearDraft();data={...mine.data};editing=true;show(0)}}else $('#go').onclick=()=>{clearDraft();show(0)};bindDraft();bindRst()}
 const esc=s=>(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 function qHTML(s){
   let h=`<div class="q"><label class="ql" for="in_${s.k}">${s.q}</label><input class="in" id="in_${s.k}" maxlength="${s.cap?Math.ceil(s.cap*3):60}" placeholder="${s.ph||''}" value="${esc(data[s.k])}" name="rm_${s.k}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"><div class="hint" id="ct_${s.k}"></div>`;
@@ -317,9 +323,13 @@ async function mineScreen(anim){
   const note=!ever?'一個人只能有一份檔案。放進小冊子之前，可以隨時修改。':used?'一個人只能有一份檔案，你已經用完修改次數，檔案不能再更新了。':`一個人只能有一份檔案。放進小冊子後還可以修改 ${left} 次。`;
   html(`<div class="neu"><span class="chip">我的檔案</span><h2>你已經有一份麻吉小檔案囉</h2><div class="hint">${st}</div><div class="pvw"><img class="pv" id="mpv" alt="" style="min-height:120px;margin-top:0">${ever&&sync?`<div class="stp${anim?' drop':''}"><b>${myPg>0?`已收入第 ${myPg} 頁`:'已放入小冊子'}</b><small>雨山麻吉 ✓ 已認證</small></div>`:''}</div><p class="hint" id="mnote">${note}</p></div><div class="col">${edited?`<button class="btn go" id="sav">✏️ 儲存我的修改${ever?`（還可再修 ${left} 次）`:''}</button>`:`<button class="btn" id="m2" ${used?'disabled':''}>${used?'✏️ 修改次數已用完':ever?`✏️ 修改我的檔案（還可 ${left} 次）`:'✏️ 修改我的檔案'}</button>${sync?`<button class="btn go${anim?' fadein':''}" id="m3">翻閱小冊子</button>`:used?'':`<button class="btn go${anim?' fadein':''}" id="sub">${ever?`更新小冊子（還可更新 ${left} 次）`:'放進小冊子'}</button>`}`}<button class="btn" id="m1">前往儲存圖片</button><div class="hint" id="msg"></div>${rstHTML()}</div>`);
   if(FB&&db&&ME&&ever){db.doc('cards/'+ME).get().then(s=>{const e=$('#mnote');if(e&&!s.exists)e.textContent='⚠ 你的檔案目前不在小冊子裡（可能已被管理員移除），也無法再重新送出。'}).catch(()=>{})}
-  sfxStamp();bindDraft(true);bindRst();$('#m1').onclick=()=>finish('save');if($('#sub'))$('#sub').onclick=submit;if($('#m2'))$('#m2').onclick=()=>{editing=true;show(0)};if($('#sav'))$('#sav').onclick=()=>{const b=$('#sav');b.disabled=true;b.classList.add('fin');b.textContent='✓ 已儲存';mine={...mine,edited:false,saved:true};saveMine();setTimeout(()=>mineScreen(true),900)};if($('#m3'))$('#m3').onclick=()=>go('book');
+  sfxStamp();bindDraft(true);bindRst();$('#m1').onclick=()=>finish('save');if($('#sub'))$('#sub').onclick=submit;if($('#m2'))$('#m2').onclick=askEdit;if($('#sav'))$('#sav').onclick=()=>{const b=$('#sav');b.disabled=true;b.classList.add('fin');b.textContent='✓ 已儲存';mine={...mine,edited:false,saved:true};saveMine();setTimeout(()=>mineScreen(true),900)};if($('#m3'))$('#m3').onclick=()=>go('book');
   const cv=document.createElement('canvas');cv.width=1200;cv.height=900;await document.fonts.ready;await drawCard(cv,mine.data);const el=$('#mpv');if(el)el.src=cv.toDataURL('image/jpeg',.82)}
-async function finish(from){
+const showWait=t=>{let w=$('#wt');if(!w){w=document.createElement('div');w.id='wt';w.className='wt';w.setAttribute('role','status');w.innerHTML='<div><i class="spin"></i><span></span></div>';document.body.appendChild(w)}w.querySelector('span').textContent=t;w.hidden=false},hideWait=()=>{const w=$('#wt');if(w)w.hidden=true};
+const nextPaint=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));
+async function finish(from){showWait('正在製作你的檔案…');await nextPaint();try{await finish0(from)}finally{hideWait()}}
+async function submit(){showWait('送出中，請稍候…');await nextPaint();try{await submit0()}finally{hideWait()}}
+async function finish0(from){
   from=from||'wizard';const sv=from==='save';if(sv)from='mine';inWizard=false;clearDraft();
   const ch=document.createElement('canvas'),cs=document.createElement('canvas');ch.width=2400;ch.height=1800;cs.width=2160;cs.height=3840;
   await document.fonts.ready;await drawCard(ch,data);await drawStory(cs,data);
@@ -336,7 +346,7 @@ async function finish(from){
   let cur='H';
   let ctm;const vs=$('.vsel');const collapse=ms=>{clearTimeout(ctm);ctm=setTimeout(()=>vs.classList.add('mini'),ms)};vs.addEventListener('pointerdown',()=>{if(vs.classList.contains('mini')){vs.classList.remove('mini');vs.dataset.skip='1';collapse(3500)}},true);vs.addEventListener('click',e=>{if(vs.dataset.skip){delete vs.dataset.skip;e.stopPropagation();e.preventDefault()}},true);
   const tab=k=>{cur=k;if(k==='S')igSeen=true;$('#tS').classList.toggle('on',k==='S');$('#tH').classList.toggle('on',k==='H');const im=$('#pvi');im.src=F2[k].u;im.classList.toggle('st',k==='S');$('#tabhint').textContent=HINT[k];$('#igwarn').hidden=k!=='S';$('#sub').hidden=k==='S'||sv;$('#igcue').hidden=igSeen||k==='S';requestAnimationFrame(fitAll)};tab('H');
-  $('#tS').onclick=()=>{tab('S');collapse(700)};$('#tH').onclick=()=>{tab('H');collapse(700)};
+  $('#tS').onclick=()=>{tab('S');collapse(450)};$('#tH').onclick=()=>{tab('H');collapse(450)};
   $('#bk3').onclick=()=>{from==='mine'?mineScreen():show(PAGES.length-1)};if($('#bk4'))$('#bk4').onclick=()=>mineScreen();
   $('#share').onclick=async()=>{const x=F2[cur];
     try{if(navigator.canShare&&navigator.canShare({files:[x.f]})){await navigator.share({files:[x.f],title:'雨山麻吉小檔案'});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -373,7 +383,7 @@ function playBind(d,after){return new Promise(async res=>{
     await o.animate([{opacity:1},{opacity:0}],{duration:300*S,fill:'forwards'}).finished
   }catch(e){}
   clearTimeout(fail);restore()})}
-async function submit(){
+async function submit0(){
   const b=$('#sub');const msg=t=>{const e=$('#msg');if(e)e.textContent=t};
   if(pendSub){msg('上一次的送出還在處理中（可能是網路不穩），請稍候。');return}
   if(b.disabled)return;b.disabled=true;
@@ -527,7 +537,7 @@ async function build(coverOpen=false){
   paint();info();dock();$('#toCover').hidden=!opened;busy=false;hiEl=null;hiFor=-1;if(zs>1.05)showHi();
 }
 function myIdx(){const id=ME||'local';return L.findIndex(c=>c._id===id||c._id==='local')}
-let endT=0;function endMsg(on){let e=$('#endm');if(!e){e=document.createElement('div');e.id='endm';e.className='endm';e.innerHTML='🎉 恭喜你看完麻吉手冊啦！<br>不知道這趟下來，有沒有交到新朋友呢？';document.body.appendChild(e)}clearTimeout(endT);if(on){endT=setTimeout(()=>{e.classList.add('on');endT=setTimeout(()=>e.classList.remove('on'),7000)},700)}else e.classList.remove('on')}
+let endT=0;function endMsg(on){let e=$('#endm');if(!e){e=document.createElement('div');e.id='endm';e.className='endm';e.innerHTML='<div class="e1">🎉 恭喜你看完麻吉手冊啦！<br>不知道這趟下來，有沒有交到新朋友呢？</div><div class="e2">12/8-11，歡迎到薪傳九五參觀展覽！<br>來自附近國小/高中的學生提問等你來答！</div>';document.body.appendChild(e)}clearTimeout(endT);e.classList.remove('two');if(!on){e.classList.remove('on');return}endT=setTimeout(()=>{e.classList.add('on');endT=setTimeout(()=>{e.classList.add('two');endT=setTimeout(()=>{e.classList.remove('on');endT=setTimeout(()=>e.classList.remove('two'),700)},7000)},1500)},700)}
 function info(){const n=L.length,on=opened&&n;$('#info').textContent=on?'歡迎放大看細節（雙指放大、雙擊還原）；也可以點頁碼，輸入想看的頁數':'';requestAnimationFrame(fitAll);
   endMsg(!!(opened&&n>1&&idx>=n-1&&!$('#vBook').hidden));
   {const sl=$('#sL'),sr=$('#sR');if(sl&&sr){sl.disabled=!opened;sr.disabled=opened?(idx>=n-1):false}}
@@ -690,8 +700,8 @@ function makeLocalDB(){
 async function initFirebase(){
   const c=window.FIREBASE_CONFIG;if(!c||!c.apiKey)return null;
   const load=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s)});
-  const v='10.12.2';for(const n of['app','auth','firestore']){try{await load(`https://www.gstatic.com/firebasejs/${v}/firebase-${n}-compat.js`)}catch(e){DIAG.initErr='無法載入 Firebase 程式庫（'+n+'）。可能是網路不穩、廣告攔截，或學校／公司網路擋住 gstatic.com。';throw e}}
-  firebase.initializeApp(c);const au=firebase.auth();
+  const v='10.12.2';let ack=window.APPCHECK_SITE_KEY;for(const n of['app','auth','firestore']){try{await load(`https://www.gstatic.com/firebasejs/${v}/firebase-${n}-compat.js`)}catch(e){DIAG.initErr='無法載入 Firebase 程式庫（'+n+'）。可能是網路不穩、廣告攔截，或學校／公司網路擋住 gstatic.com。';throw e}}
+  if(ack){try{await load(`https://www.gstatic.com/firebasejs/${v}/firebase-app-check-compat.js`)}catch(e){ack=null;DIAG.appCheckErr='無法載入 App Check 程式庫';console.warn(e)}}firebase.initializeApp(c);if(ack){try{firebase.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(ack),true)}catch(e){DIAG.appCheckErr=errTxt(e);console.warn('App Check 啟用失敗',e)}}const au=firebase.auth();
   await new Promise(r=>{const u=au.onAuthStateChanged(x=>{u();r(x)})});
   if(!au.currentUser){try{await au.signInAnonymously()}catch(e){console.warn('匿名登入失敗',e);DIAG.authErr=errTxt(e)}}
   ME=au.currentUser?au.currentUser.uid:null;DIAG.uid=ME||'';return firebase.firestore();
@@ -719,6 +729,7 @@ async function showDiag(){
   L2.push('模式：'+(M[DIAG.mode]||DIAG.mode));
   L2.push('Firebase 設定：'+(cfg&&cfg.apiKey?'已填（projectId = '+cfg.projectId+'）':'未填（firebase-config.js 還是 null，或瀏覽器抓到舊檔 → 請強制重新整理）'));
   if(DIAG.initErr)L2.push('初始化錯誤：'+DIAG.initErr);
+  L2.push('App Check：'+(window.APPCHECK_SITE_KEY?(DIAG.appCheckErr?'未啟用（'+DIAG.appCheckErr+'）':'已啟用（監控中）'):'未設定'));
   L2.push('匿名登入：'+((DIAG.mode==='firebase'&&DIAG.uid)?'成功，uid = '+DIAG.uid.slice(0,8)+'…':!FB?'—（沒有設定 Firebase，單機模式不使用）':(FB?(DIAG.initErr?'（因為上面的初始化錯誤，沒有進行）':'失敗 '+(DIAG.authErr||'（沒有錯誤訊息）')+'\n  → 請到 Firebase 主控台 Authentication → Sign-in method 啟用「匿名」'):'—')));
   if(DIAG.mode==='firebase'&&db){try{const s=await db.collection('cards').limit(100).get();L2.push('讀取 cards：成功，目前讀到 '+(s.size!==undefined?s.size:s.docs.length)+' 份')}catch(e){const c=errTxt(e);L2.push('讀取 cards：失敗 '+c+'\n  → '+(/permission/.test(c)?'規則沒有發布或不允許讀取（Firestore → 規則 → 貼上 firestore.rules → 發布）':/unavailable|network/.test(c)?'網路問題，或網路擋住 Firebase':/not-found|failed-precondition/.test(c)?'還沒建立 Firestore 資料庫（Firestore Database → 建立資料庫）':'請把這段訊息給協助的人'))}}
   L2.push('MAX_CARDS：'+(window.MAX_CARDS===undefined?'未設定（預設 100）':window.MAX_CARDS+(window.MAX_CARDS>100?'（超過 100，規則只允許 100，已自動改用 100）':'')));
