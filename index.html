@@ -280,7 +280,13 @@ function initVoice(){
   const set=async b=>{const u=await b2u(b);if(u.length>190000){msg('音檔太大，請縮短或換一個。');return}data.voice=u;msg('');prev()};
   $('#vdel').onclick=()=>{delete data.voice;prev()};
   $('#fileb').onclick=()=>$('#file').click();
-  $('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;busy=true;msg('壓縮處理中…（最長約 12 秒）');try{await set(await compressFile(f))}catch(x){msg('這個音檔無法處理，請換一個或改用錄音。')}busy=false;e.target.value=''};
+  $('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+    const ext=((f.name||'').split('.').pop()||'').toLowerCase(),t=f.type||'';
+    if(t.startsWith('image/')||t.startsWith('video/')&&!/^(m4a|mp3|wav|aac|ogg|opus|flac|caf|amr|weba)$/.test(ext)||/^(mp4|mov|m4v|avi|mkv|3gp|heic|jpe?g|png|gif|webp)$/.test(ext)){msg('這不是音檔（不能放照片或影片），請選擇音檔或改用錄音。');return}
+    if(f.size>20*1024*1024){msg('檔案太大了（超過 20MB），請選短一點的音檔或改用錄音。');return}
+    busy=true;msg('壓縮處理中…（最長約 12 秒）');
+    try{await Promise.race([set(await compressFile(f)),new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),25000))])}catch(x){try{rec&&rec.state==='recording'&&rec.stop()}catch(_){}msg('這個音檔無法處理或花太久，請換一個或改用錄音。')}
+    busy=false};
   $('#mic').onclick=async()=>{const b=$('#mic');if(rec&&rec.state==='recording'){rec.stop();return}
     try{const st=await navigator.mediaDevices.getUserMedia({audio:true});b.textContent='■ 停止';msg('錄音中…（12 秒自動停止）');busy=true;const blob=await record(st,12000);st.getTracks().forEach(t=>t.stop());b.textContent='🎙 重錄';busy=false;await set(blob)}
     catch(x){busy=false;b.textContent='🎙 錄音';msg('無法使用麥克風，請改選音檔。')}}
