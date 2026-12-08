@@ -266,27 +266,15 @@ function show(i){
 const overAny=()=>{const e=document.querySelector('#vFill input[data-over="1"]');if(!e)return false;e.focus();e.scrollIntoView({block:'center',behavior:'smooth'});const c=document.querySelector('#ct_'+e.id.slice(3));if(c){c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}return true};
 function save(){const p=PAGES[step];if(!p)return;if(p.draw){if(padDirty)data.portrait=exportPad();return}p.qs.forEach(s=>{data[s.k]=$('#in_'+s.k).value.trim();if(s.t==='song')data.songUrl=$('#url').value.trim()})}
 function initPad(){
-  const p=$('#pad'),c=p.getContext('2d'),BG='#fbf8ef',W=5,ER=13;let strokes=[],base=null;eraser=false;padDirty=false;
-  c.lineCap=c.lineJoin='round';
-  const redraw=()=>{c.fillStyle=BG;c.fillRect(0,0,360,360);if(base)c.drawImage(base,0,0,360,360);c.lineCap=c.lineJoin='round';c.lineWidth=W;strokes.forEach(st=>{c.strokeStyle=st.c;c.beginPath();c.moveTo(st.p[0][0],st.p[0][1]);if(st.p.length==1)c.lineTo(st.p[0][0]+.01,st.p[0][1]);else for(let i=1;i<st.p.length;i++)c.lineTo(st.p[i][0],st.p[i][1]);c.stroke()})};
-  redraw();
-  if(data.portrait)loadImg(data.portrait).then(im=>{if(im&&!base&&!strokes.length&&!padDirty){const t=document.createElement('canvas');t.width=t.height=360;t.getContext('2d').drawImage(im,0,0,360,360);base=t;redraw()}});
-  const pos=e=>{const r=p.getBoundingClientRect();return[(e.clientX-r.left)*360/r.width,(e.clientY-r.top)*360/r.height]};
-  const segD=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((x-a[0])*dx+(y-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(x-(a[0]+t*dx),y-(a[1]+t*dy))};
-  /* 物件式橡皮擦：碰到哪一筆就整筆擦掉；先前已儲存的舊圖當成一個整體 */
-  const hit=(x,y)=>{let ch=false;const n=strokes.length;strokes=strokes.filter(st=>{const q=st.p,d=q.length==1?Math.hypot(x-q[0][0],y-q[0][1]):q.slice(1).reduce((m,pt,i)=>Math.min(m,segD(x,y,q[i],pt)),1e9);return d>ER+W/2});if(strokes.length!=n)ch=true;
-    if(base){try{const r=Math.round(ER),d=base.getContext('2d').getImageData(Math.max(0,Math.round(x)-r),Math.max(0,Math.round(y)-r),Math.min(360,2*r),Math.min(360,2*r)).data;for(let i=0;i<d.length;i+=4){if(Math.abs(d[i]-251)+Math.abs(d[i+1]-248)+Math.abs(d[i+2]-239)>60){base=null;ch=true;break}}}catch(_){}}
-    if(ch)redraw()};
-  let on=false,cur=null;
-  p.onpointerdown=e=>{e.preventDefault();on=true;const[x,y]=pos(e);p.setPointerCapture(e.pointerId);padDirty=true;
-    if(eraser){hit(x,y);return}
-    cur={c:penColor,p:[[x,y]]};strokes.push(cur);c.strokeStyle=cur.c;c.lineWidth=W;c.beginPath();c.moveTo(x,y);c.lineTo(x+.01,y);c.stroke()};
-  p.onpointermove=e=>{if(!on)return;const[x,y]=pos(e);if(eraser){hit(x,y);return}if(!cur)return;const l=cur.p[cur.p.length-1];cur.p.push([x,y]);c.strokeStyle=cur.c;c.lineWidth=W;c.beginPath();c.moveTo(l[0],l[1]);c.lineTo(x,y);c.stroke()};
-  p.onpointerup=p.onpointercancel=()=>{on=false;cur=null};
-  const er=$('#er'),sync=()=>{er.classList.toggle('on',eraser);p.style.cursor=eraser?'cell':'crosshair'};sync();
-  document.querySelectorAll('.sw').forEach(w=>w.onclick=()=>{penColor=w.dataset.c;eraser=false;sync();document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===w))});
+  const p=$('#pad'),c=p.getContext('2d');c.fillStyle='#fbf8ef';c.fillRect(0,0,360,360);c.lineCap=c.lineJoin='round';padDirty=false;eraser=false;
+  if(data.portrait)loadImg(data.portrait).then(im=>{if(im&&!padDirty){c.drawImage(im,0,0,360,360)}});
+  let on=false,lx,ly;const pos=e=>{const r=p.getBoundingClientRect();return[(e.clientX-r.left)*360/r.width,(e.clientY-r.top)*360/r.height]};
+  const dr=e=>{const[x,y]=pos(e);c.strokeStyle=eraser?'#fbf8ef':penColor;c.lineWidth=eraser?24:5;c.beginPath();c.moveTo(lx,ly);c.lineTo(x+.01,y);c.stroke();lx=x;ly=y};
+  p.onpointerdown=e=>{e.preventDefault();on=true;[lx,ly]=pos(e);p.setPointerCapture(e.pointerId);padDirty=true;dr(e)};p.onpointermove=e=>on&&dr(e);p.onpointerup=p.onpointercancel=()=>on=false;
+  const er=$('#er'),sws=document.querySelectorAll('.sw'),sync=()=>{er.classList.toggle('on',eraser);sws.forEach(x=>x.classList.toggle('on',!eraser&&x.dataset.c===penColor))};sync();
+  sws.forEach(w=>w.onclick=()=>{penColor=w.dataset.c;eraser=false;sync()});
   er.onclick=()=>{eraser=!eraser;sync()};
-  $('#clr').onclick=()=>{strokes=[];base=null;redraw();padDirty=false;delete data.portrait}
+  $('#clr').onclick=()=>{c.fillStyle='#fbf8ef';c.fillRect(0,0,360,360);padDirty=false;delete data.portrait}
 }
 function exportPad(){const t=document.createElement('canvas');t.width=t.height=320;t.getContext('2d').drawImage($('#pad'),0,0,320,320);return t.toDataURL('image/jpeg',.72)}
 function initVoice(){
