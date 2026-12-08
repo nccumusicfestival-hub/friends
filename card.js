@@ -43,7 +43,7 @@ async function drawCard(cv,d){
   raise(c,890,415,250,105,34,'#14112c');frame(c,894,419,242,97,30,2);c.textAlign='left';c.fillStyle='#c9e6ff';c.font=`800 20px ${F}`;c.fillText('喜歡的聲音：'+(d.voiceId?' ▶':''),910,456);groove(c,910,1118,497);
   if(d.sound){fit(c,d.sound,205,21);c.fillStyle='#eaf8ff';c.fillText(d.sound,912,490)}
   raise(c,890,540,250,150,34,'#14112c');frame(c,894,544,242,142,30,2);c.textAlign='center';c.fillStyle=pearl(c,900,560,1130,630);c.font=`800 22px ${F}`;c.fillText('近期推薦的',1015,584);c.fillText('一首歌…',1015,616);
-  groove(c,915,1115,664);if(d.song){fit(c,d.song,200,21);c.fillStyle='#eaf8ff';c.fillText('♪ '+d.song,1015,658)}
+  if(d.song){c.font=`700 21px ${F}`;if(c.measureText('♪ '+d.song).width<=200){groove(c,915,1115,664);fit(c,'♪ '+d.song,200,21);c.fillStyle='#eaf8ff';c.fillText('♪ '+d.song,1015,658)}else{const tk=('♪ '+d.song).match(/[\x21-\x7e]+|\s|[^\x00-\x7f]/gu)||[];let sz=19,ln;for(;sz>=12;sz--){c.font=`700 ${sz}px ${F}`;ln=[''];const add=k=>{if(c.measureText(ln[ln.length-1]+k).width>204&&ln[ln.length-1].trim())ln.push('');if(!(k==' '&&!ln[ln.length-1]))ln[ln.length-1]+=k};for(const k of tk){if(c.measureText(k).width>204)Array.from(k).forEach(add);else add(k)}if(ln.length<=2)break}c.fillStyle='#eaf8ff';c.font=`700 ${sz}px ${F}`;const lh=Math.round(sz*1.28);ln.slice(0,2).forEach((t,i)=>c.fillText(t.trim(),1015,642+i*lh));groove(c,915,1115,642+lh+Math.round(sz*.42))}}else groove(c,915,1115,664);
   c.textAlign='center';c.fillStyle='#b8c6dc';c.globalAlpha=.85;c.font=`500 15px ${F}`;c.fillText('*公開閱覽提醒',600,770);c.font=`400 14px ${F}`;c.fillText('本冊開放大眾自由翻閱，內容亦可能遭拍攝並上傳網路。',600,791);c.fillText('請僅填寫您願意公開分享的資訊，避免提供個人隱私或敏感內容。',600,812);c.globalAlpha=1;c.textAlign='left';
   c.restore();
 }

@@ -202,7 +202,7 @@ const PAGES=[
  {g:'關於你',qs:[{k:'nick',q:'你的綽號是？',ph:'例如：小雨',cap:11},{k:'age',q:'來到地球多久了？',ph:'例如：25 年（也可以寫「秘密」）',cap:6},{k:'ig',q:'IG 帳號（可略過）',ph:'@yourname',cap:11.5},{k:'bio',q:'用 11 個字介紹自己',ph:'最多 11 個字',max:11,count:1}]},
  {g:'我的最愛',grid:1,qs:[{k:'food',q:'最愛的食物',cap:6},{k:'color',q:'最愛的顏色',cap:6},{k:'subject',q:'最愛的科目',cap:6},{k:'animal',q:'最愛的動物',cap:6},{k:'band',q:'最愛的樂團',cap:6},{k:'movie',q:'最愛的電影',cap:6}]},
  {g:'時光信箋',qs:[{k:'kid',q:'我小時候想做什麼？',cap:21},{k:'now',q:'我現在想做什麼？',cap:21},{k:'grown',q:'長大後的感覺是？',cap:21},{k:'say',q:'想對小時候的自己說…',cap:21}]},
- {g:'聲音與音樂',qs:[{t:'voice',k:'sound',q:'喜歡的聲音',ph:'例如：下雨聲',cap:11},{t:'song',k:'song',q:'近期推薦的一首歌',ph:'歌名 / 歌手',cap:11}]},
+ {g:'聲音與音樂',qs:[{t:'voice',k:'sound',q:'喜歡的聲音',ph:'例如：下雨聲',cap:11},{t:'song',k:'song',q:'近期推薦的一首歌',ph:'歌名 / 歌手',cap:22}]},
  {g:'畫自己',draw:1}
 ];
 let ME=null,mine=null,opened=false,step=-1,data={},cards=[],db=null,idx=0,L=[],busy=false,drag=null;
@@ -243,7 +243,7 @@ function qHTML(s){
   if(s.t==='voice')h+=`<div class="media"><p class="lbl">想附上聲音嗎？（選填，最長 12 秒）</p><div class="tools" style="margin:0"><button class="btn sm" id="mic">🎙 錄音</button><button class="btn sm" id="fileb">選擇音檔</button><button class="btn sm" id="vdel" hidden>移除</button></div><input type="file" id="file" accept="audio/*" hidden><div id="vprev" style="margin:0 0 10px"></div><div class="hint" id="vmsg"></div></div>`;
   if(s.t==='song')h+=`<input class="in" id="url" type="url" inputmode="url" placeholder="貼上歌曲連結（選填）" value="${esc(data.songUrl)}" style="font-size:16px"><div id="sprev" style="margin-top:12px"></div><div class="hint" id="smsg"></div>`;
   return h+'</div>'}
-const capNote=p=>{const cs=p.qs.filter(s=>s.cap||s.count);if(!cs.length)return '';const n=s=>s.count?11:Math.floor(s.cap),cnt={};cs.forEach(s=>cnt[n(s)]=(cnt[n(s)]||0)+1);const m=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||b-a)[0];return `<p class="hint pcap" data-cap="${m}">每格最多 ${m} 字</p>`};
+const capNote=p=>{const cs=p.qs.filter(s=>s.cap||s.count);if(!cs.length)return '';const n=s=>s.count?11:Math.floor(s.cap),cnt={};cs.forEach(s=>cnt[n(s)]=(cnt[n(s)]||0)+1);const m=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a-b)[0];return `<p class="hint pcap" data-cap="${m}">每格最多 ${m} 字</p>`};
 function show(i){
   if(mine&&mine.everSubmitted&&editsLeft()<=0){editing=false;return mineScreen()}
   step=i;inWizard=true;saveDraft();const p=PAGES[i];let body;
