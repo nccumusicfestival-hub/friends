@@ -668,7 +668,7 @@ function go(v){try{endMsg(false)}catch(_){}
   $('#tFill').classList.toggle('on',v==='fill');$('#tBook').classList.toggle('on',v==='book');
   try{if(PHONE()){if(v==='book'){const f=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:'hide'});Promise.resolve(f).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}
     else{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}}}catch(_){}
-  if(v==='book'){setTimeout(()=>window.fsHintUpd&&fsHintUpd(),900);opened=false;idx=0;if(FB&&(!loadedAt||Date.now()-loadedAt>180000))loadCards();else build()}else if(step<0||!V.innerHTML)intro();
+  if(v==='book'){try{window.fsHintReset&&fsHintReset()}catch(_){}setTimeout(()=>window.fsHintUpd&&fsHintUpd(),900);opened=false;idx=0;if(FB&&(!loadedAt||Date.now()-loadedAt>180000))loadCards();else build()}else if(step<0||!V.innerHTML)intro();
   if(v==='fill'&&mineDone){mineDone=false;padDirty=false;intro()}
 }
 let mineDone=false;
@@ -679,7 +679,7 @@ let mineDone=false;
  const bookOn=()=>!$('#vBook').hidden;
  const upd=()=>{clearTimeout(t);if(window.__zoomed||done){h.hidden=true;return}if(!barsOn()){if(land()&&PHONE()&&bookOn())done=true;h.hidden=true;return}if(bookOn()){h.hidden=false;t=setTimeout(()=>{h.hidden=true},20000)}else h.hidden=true};
  addEventListener('resize',()=>setTimeout(upd,250));addEventListener('orientationchange',()=>{done=false;setTimeout(upd,500)});document.addEventListener('fullscreenchange',upd);
- h.addEventListener('click',()=>{h.hidden=true;done=true});let y0=null;h.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});h.addEventListener('touchmove',e=>{if(y0!==null&&y0-e.touches[0].clientY>40){h.hidden=true;done=true;try{scrollTo(0,Math.max(scrollY,60))}catch(_){}y0=null}},{passive:true});h.addEventListener('touchend',()=>{y0=null},{passive:true});window.fsHintUpd=upd}
+ h.addEventListener('click',()=>{h.hidden=true;done=true});let y0=null;h.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});h.addEventListener('touchmove',e=>{if(y0!==null&&y0-e.touches[0].clientY>40){h.hidden=true;done=true;try{scrollTo(0,Math.max(scrollY,60))}catch(_){}y0=null}},{passive:true});h.addEventListener('touchend',()=>{y0=null},{passive:true});window.fsHintUpd=upd;window.fsHintReset=()=>{done=false}}
 /* 手機橫向：盡量全螢幕（Android 可以；iPhone 的瀏覽器不開放網頁全螢幕，只能把網址列捲掉或「加入主畫面」） */
 {const wantFS=()=>document.body.classList.contains('wide')&&PHONE()&&matchMedia('(orientation:landscape)').matches&&!document.fullscreenElement;
  const tryFS=()=>{try{const f=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:'hide'});Promise.resolve(f).catch(()=>{})}catch(e){}};
