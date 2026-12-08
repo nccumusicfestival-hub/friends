@@ -675,10 +675,11 @@ let mineDone=false;
 /* 手機橫向、網址列還在時：提示往上滑，讓畫面變全螢幕 */
 {const h=document.createElement('div');h.id='fsHint';h.hidden=true;h.innerHTML='<div class="fsb"><div class="ar"><i>︿</i><i>︿</i><i>︿</i></div><b>請用手指往上滑一下</b><small>網址列收起，畫面就會變成全螢幕</small></div>';document.body.appendChild(h);let t=0,done=false;
  const land=()=>matchMedia('(orientation:landscape)').matches,small=()=>Math.min(screen.width,screen.height);
- const barsOn=()=>document.body.classList.contains('wide')&&PHONE()&&land()&&!document.fullscreenElement&&innerHeight<small()-34;
+ const standalone=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+ const barsOn=()=>document.body.classList.contains('wide')&&PHONE()&&land()&&!document.fullscreenElement&&!standalone()&&scrollY<40;
  const bookOn=()=>!$('#vBook').hidden;
- const upd=()=>{clearTimeout(t);if(window.__zoomed||done){h.hidden=true;return}if(!barsOn()){if(land()&&PHONE()&&bookOn())done=true;h.hidden=true;return}if(bookOn()){h.hidden=false;t=setTimeout(()=>{h.hidden=true},20000)}else h.hidden=true};
- addEventListener('resize',()=>setTimeout(upd,250));addEventListener('orientationchange',()=>{done=false;setTimeout(upd,500)});document.addEventListener('fullscreenchange',upd);
+ const upd=()=>{clearTimeout(t);if(window.__zoomed||done){h.hidden=true;return}if(!barsOn()){h.hidden=true;return}if(bookOn()){h.hidden=false;t=setTimeout(()=>{h.hidden=true},20000)}else h.hidden=true};
+ addEventListener('resize',()=>setTimeout(upd,250));addEventListener('scroll',()=>{if(scrollY>=40&&!h.hidden){h.hidden=true}},{passive:true});addEventListener('orientationchange',()=>{done=false;setTimeout(upd,500)});document.addEventListener('fullscreenchange',upd);
  h.addEventListener('click',()=>{h.hidden=true;done=true});let y0=null;h.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});h.addEventListener('touchmove',e=>{if(y0!==null&&y0-e.touches[0].clientY>40){h.hidden=true;done=true;try{scrollTo(0,Math.max(scrollY,60))}catch(_){}y0=null}},{passive:true});h.addEventListener('touchend',()=>{y0=null},{passive:true});window.fsHintUpd=upd;window.fsHintReset=()=>{done=false}}
 /* 手機橫向：盡量全螢幕（Android 可以；iPhone 的瀏覽器不開放網頁全螢幕，只能把網址列捲掉或「加入主畫面」） */
 {const wantFS=()=>document.body.classList.contains('wide')&&PHONE()&&matchMedia('(orientation:landscape)').matches&&!document.fullscreenElement;
